@@ -113,9 +113,9 @@ export function FeedTab({
         ]
 
   return (
-    <div className="anim-enter space-y-4">
+    <div className="anim-enter">
       {/* Stream Header */}
-      <div className="flex items-center justify-between gap-2 px-0.5">
+      <div className="flex items-center justify-between gap-2 px-4 pb-2.5 border-b border-slate-900/[0.07] dark:border-white/[0.08]">
         <div className="flex items-center gap-1.5">
           <h1 className="type-title text-slate-900 dark:text-white">Feed</h1>
           <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
@@ -142,7 +142,7 @@ export function FeedTab({
 
       {/* Empty state when filtered to Needs You with 0 open */}
       {filter === 'needs' && openCount === 0 && (
-        <div className="anim-enter surface-card rounded-2xl px-3.5 py-3 flex items-center gap-2">
+        <div className="anim-enter px-4 py-4 border-b border-slate-900/[0.07] dark:border-white/[0.08] flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
           <span className="type-control font-medium status-ok-text">
             Inbox zero · Nothing waiting on you
@@ -150,7 +150,7 @@ export function FeedTab({
         </div>
       )}
 
-      {/* Unified Chronological Feed Grouped by Day */}
+      {/* Full-Bleed Chronological Feed Grouped by Day */}
       {DAY_GROUPS.map((day) => {
         const dayItems = unified
           .filter((item) => item.data.dayGroup === day)
@@ -159,10 +159,12 @@ export function FeedTab({
         if (dayItems.length === 0) return null
 
         return (
-          <section key={day} className="space-y-2.5">
-            <p className="type-eyebrow text-slate-500 dark:text-slate-400 px-0.5">
-              {day}
-            </p>
+          <section key={day}>
+            <div className="px-4 pt-3 pb-1.5 bg-slate-900/[0.025] dark:bg-white/[0.02] border-b border-slate-900/[0.06] dark:border-white/[0.06]">
+              <p className="type-eyebrow text-slate-500 dark:text-slate-400">
+                {day}
+              </p>
+            </div>
 
             {dayItems.map((wrapped) => {
               if (wrapped.type === 'need') {
@@ -171,7 +173,7 @@ export function FeedTab({
                   <article
                     key={item.id}
                     id={`need-${item.id}`}
-                    className={`needs-card rounded-2xl p-3.5 ${
+                    className={`px-4 py-3.5 bg-[#FCF8F2]/85 dark:bg-[#1F1B16]/70 border-b border-[#C9924A]/22 ${
                       resolvingIds[item.id] ? 'resolving-card' : ''
                     }`}
                   >
@@ -203,7 +205,7 @@ export function FeedTab({
                     </p>
 
                     {item.parentQuote && (
-                      <p className="type-meta font-medium text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.06] rounded-xl px-2.5 py-1.5 mb-3">
+                      <p className="type-meta font-medium text-slate-700 dark:text-slate-200 border-l-2 border-[#C9924A]/50 pl-2.5 py-0.5 mb-3">
                         {item.parentQuote}
                       </p>
                     )}
@@ -232,9 +234,9 @@ export function FeedTab({
               return (
                 <article
                   key={item.id}
-                  className="surface-card rounded-2xl p-3.5"
+                  className="py-3.5 bg-white/60 dark:bg-[#11141C]/55 border-b border-slate-900/[0.07] dark:border-white/[0.08]"
                 >
-                  <div className="flex items-center gap-2.5 mb-2">
+                  <div className="px-4 flex items-center gap-2.5 mb-2">
                     <ActorBadge
                       actor={item.actor}
                       tone={
@@ -265,40 +267,42 @@ export function FeedTab({
                     </div>
                   </div>
 
-                  <p className="type-heading text-slate-900 dark:text-white">
-                    {item.title}
-                  </p>
-                  <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
-                    {item.meta}
-                  </p>
+                  <div className="px-4">
+                    <p className="type-heading text-slate-900 dark:text-white">
+                      {item.title}
+                    </p>
+                    <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
+                      {item.meta}
+                    </p>
+                  </div>
 
                   {item.photos && item.photos.length > 0 && (
-                    <div className="grid grid-cols-3 gap-1.5 mt-2.5">
+                    <div className="grid grid-cols-3 gap-[2px] mt-2.5">
                       {item.photos.map((src, idx) => (
                         <img
                           key={idx}
                           src={src}
                           alt={`Shared family photo ${idx + 1}`}
-                          className="w-full aspect-[4/3] object-cover rounded-xl bg-slate-200 dark:bg-slate-800"
+                          className="w-full aspect-square object-cover bg-slate-200 dark:bg-slate-800"
                         />
                       ))}
                     </div>
                   )}
 
                   {item.parentQuote && (
-                    <p className="mt-2.5 type-meta font-medium text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.05] rounded-xl px-2.5 py-1.5">
+                    <p className="mx-4 mt-2.5 type-meta font-medium text-slate-700 dark:text-slate-200 border-l-2 border-slate-400/40 pl-2.5 py-0.5">
                       {item.parentQuote}
                     </p>
                   )}
 
                   {item.callStarter && (
-                    <p className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.07] type-body text-slate-700 dark:text-slate-200">
+                    <p className="mx-4 mt-2.5 pt-2.5 border-t border-slate-900/[0.06] dark:border-white/[0.07] type-body text-slate-700 dark:text-slate-200">
                       {item.callStarter}
                     </p>
                   )}
 
                   {item.suggestedRule && (
-                    <div className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between gap-2">
+                    <div className="mx-4 mt-2.5 pt-2.5 border-t border-slate-900/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2">
                       <span className="type-meta text-slate-500 dark:text-slate-400 truncate">
                         {item.suggestedRule.title}
                       </span>

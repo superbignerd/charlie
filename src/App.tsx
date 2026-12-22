@@ -34,9 +34,9 @@ export function App() {
       <main
         ref={screenRef}
         id="screen-container"
-        className={`relative z-10 flex-1 overflow-y-auto no-scrollbar px-3.5 pt-2 ${
-          charlie.activeTab === 'chat' ? 'pb-36' : 'pb-28'
-        }`}
+        className={`relative z-10 flex-1 overflow-y-auto no-scrollbar pt-2 ${
+          charlie.activeTab === 'feed' ? 'px-0 pb-28' : 'px-3.5'
+        } ${charlie.activeTab === 'chat' ? 'pb-36' : 'pb-28'}`}
       >
         {charlie.activeTab === 'feed' && (
           <FeedTab
