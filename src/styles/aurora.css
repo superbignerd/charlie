@@ -18,21 +18,6 @@ html:not(.dark) .stage-aurora {
     radial-gradient(50% 40% at 50% 85%, rgba(216, 198, 200, 0.24) 0%, transparent 72%);
 }
 
-/* Realistic iPhone 16 Pro titanium bezel */
-.phone-bezel {
-  background: linear-gradient(145deg, #32353d 0%, #17191e 42%, #0f1014 75%, #272a31 100%);
-  box-shadow:
-    0 40px 90px -24px rgba(0, 0, 0, 0.78),
-    0 14px 30px -14px rgba(0, 0, 0, 0.55),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-}
-html:not(.dark) .phone-bezel {
-  box-shadow:
-    0 34px 74px -24px rgba(15, 23, 42, 0.26),
-    0 12px 28px -12px rgba(15, 23, 42, 0.14),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
-}
-
 /* Drifting aurora mesh orbs inside the app viewport */
 .aurora-layer {
   position: absolute;

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
+import { AppShell } from './components/AppShell'
 import { BottomNav } from './components/BottomNav'
 import { ChatComposer } from './components/ChatComposer'
-import { PhoneFrame } from './components/PhoneFrame'
 import { Toast } from './components/Toast'
 import { CareTab } from './components/tabs/CareTab'
 import { ChatTab } from './components/tabs/ChatTab'
@@ -31,13 +31,13 @@ export function App() {
     charlie.activeTab === 'feed' || charlie.activeTab === 'care'
 
   return (
-    <PhoneFrame>
+    <AppShell>
       <Toast message={charlie.toastMessage} visible={charlie.toastVisible} />
 
       <main
         ref={screenRef}
         id="screen-container"
-        className={`relative z-10 flex-1 overflow-y-auto no-scrollbar pt-2 ${
+        className={`relative z-10 flex-1 overflow-y-auto no-scrollbar pt-3.5 ${
           isFullBleed ? 'px-0' : 'px-3.5'
         } ${charlie.activeTab === 'chat' ? 'pb-36' : 'pb-28'}`}
       >
@@ -98,7 +98,7 @@ export function App() {
       </main>
 
       {/* Floating Bottom Chrome */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-3.5 pb-3.5 flex flex-col gap-2">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] flex flex-col gap-2">
         {charlie.activeTab === 'chat' && (
           <ChatComposer
             inputRef={chatInputRef}
@@ -113,7 +113,7 @@ export function App() {
           onSelectTab={charlie.setActiveTab}
         />
       </div>
-    </PhoneFrame>
+    </AppShell>
   )
 }
 

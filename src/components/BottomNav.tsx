@@ -85,9 +85,6 @@ export function BottomNav({
           </button>
         </div>
       </nav>
-
-      {/* Home Indicator */}
-      <div className="w-28 h-1 bg-slate-900/15 dark:bg-white/25 rounded-full mx-auto mt-0.5" />
     </>
   )
 }
