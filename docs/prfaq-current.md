@@ -1,33 +1,95 @@
-﻿Charlie: The Quiet Chief of Staff for Aging Parents — and the Adult Children Who Love Them
-San Francisco, CA — December 22, 2026 — Today marks the launch of Charlie, a digital companion and agentic family logistics assistant that lives inside your parents’ everyday messaging apps (WeChat, WhatsApp, and LINE) while giving adult children a calm, high-trust Control Room to coordinate care without turning every phone call into tech support.
-For the "sandwich generation"—juggling careers, raising kids, and caring for aging parents—the desire to be there for Mom and Dad is always present, but time and attention are finite. Days can slip by without a check-in, leaving parents exposed to scams, confusing clinic emails, missed appointments, or isolation, while adult children carry an invisible mental load of reminders, bills, and follow-ups.
-Charlie bridges that gap from both sides. For your parents, nothing changes: there is no new app to download and no password to remember. Charlie simply shows up as a friendly contact in WeChat, WhatsApp, or LINE—chatting warmly, organizing appointments and medications, double-checking suspicious links or "fake news," and gently stepping in when group chats get confusing. For you—the adult child—Charlie works as a private chief of staff. You never have to build workflows, configure dashboards, or wade through your parents’ private transcripts. You simply chat with Charlie to set plain-English boundaries, step in only when a real decision needs your judgment, and get back to calling Mom and Dad just to catch up.
-"We built Charlie because everyone wants to be a good child to their parents, even when life gets impossibly busy," says Daron Lin, co-founder of Charlie. "The goal isn't to monitor our parents like children or hand adult children another dashboard to babysit. Charlie acts as a safety net and an operator—protecting their dignity while quietly handling the logistics so your actual conversations can stay about love and connection."
-How Charlie Works for Both Generations
-* For Parents (Zero Friction, Full Dignity): Charlie chats daily in WeChat, WhatsApp, or LINE—offering company, gentle reminders (appointments, meds, birthdays), instant scam and phishing checks on forwarded texts, and calm fact-checking inside noisy group chats.
-* For Adult Children (Chat + Control Room): Instead of an overwhelming settings panel or workflow builder, Charlie gives you one calm mobile app built around three simple surfaces:
-   * Chat (Home): Forward a clinic email, snap a photo of a bill, drop grandkids’ photos, or type a plain-English request ("Whenever Mom gets a pharmacy refill text, check if it's under $20, ask her in WeChat first, and tell me if it fails"). Every new flow previews as one editable sentence plus 2–3 guardrail chips (scope, who gets asked, spend/cadence cap) before it can ever go live.
-   * Activity (with Pinned Needs You): One unified timeline of everything Charlie has handled or is blocked on. Exceptions—a $50 cancellation fee, an expired Google Calendar login, or an unacknowledged reminder—stay pinned at the top until you tap Approve, Ask Me to Call, Reconnect, or Skip. Once resolved, they transition cleanly into the receipt log, collapsing back to Inbox Zero.
-   * Rules: A calm, human-readable list of what Charlie is currently allowed to do (Dr. Lin Dentist, Daily Grandkids Digest, Tea Refill), with simple Pause toggles and inline edits—zero token or developer clutter.
-* Quiet Account & Access: Connected accounts (Parents’ WeChat, Google Calendar, Shared Photos Album, Virtual Card) run silently behind the scenes, tucked behind a header gear icon so you can audit or revoke access anytime without risking accidental breakage.
-* Weekly Wellness Digest: Along with real-time alerts for real safety risks, adult children receive a respectful weekly summary—mood trends, activity, and blocked scams—without ever reading private chat transcripts.
-"I love talking to my son, but I know he is very busy with his job and the grandkids," says Mrs. Mei Chen, 72, a beta tester from Daly City. "I don't want to bother him every time I get a strange text message or a dentist reminder. Now I ask Charlie first. I feel more independent, and when my son calls, we just talk about fun things."
-"My dad is in a lot of chat groups where people share things that aren't true," adds Mr. Jorge Rodriguez, 55, whose father uses Charlie. "Charlie gently corrects the misinformation so I don't have to be the bad guy. And on my side, I only hear from Charlie when there's a real decision—like approving a fee or reconnecting a calendar."
+# Charlie: The Quiet Chief of Staff for Aging Parents — and the Adult Children Who Love Them
+
+**San Francisco, CA — December 22, 2026** — Today marks the launch of **Charlie**, a digital companion and agentic family logistics assistant that lives inside your parents’ everyday messaging apps (WeChat, WhatsApp, and LINE) while giving adult children a calm, high-trust Control Room to coordinate care without turning every phone call into tech support.
+
+For the "sandwich generation"—juggling careers, raising kids, and caring for aging parents—the desire to be there for Mom and Dad is always present, but time and attention are finite. Days can slip by without a check-in, leaving parents exposed to scams, confusing clinic emails, missed appointments, or quiet drift, while adult children carry an invisible mental load of reminders, bills, and follow-ups.
+
+Most elder-tech fails because it expects aging parents to learn a new app or remember a new habit—forwarding suspicious texts, snapping photos of bills, or opening a bot to ask for help. Charlie is built on a simpler, truer principle: **parents stay reactive and in charge, never expected to be proactive.** Parents never download an app, remember a password, or initiate a workflow. Instead, Charlie watches the upstream streams where friction actually happens—forwarded clinic and pharmacy emails, card and spend alerts, family calendars, shared photo albums, and invited group chats—and reaches out to Mom or Dad in their own language only with warm, dead-simple prompts they can answer in a word (*"Yes"*, *"No"*, or *"Option A"*). Parents keep full agency over their lives, while adult children set plain-English guardrails and step in only when real judgment is needed.
+
+"We built Charlie because everyone wants to be a good child to their parents, even when life gets impossibly busy," says Daron Lin, co-founder of Charlie. "The goal isn't to monitor our parents like children, ask them to learn new software, or hand adult children another dashboard to babysit. Parents stay in charge by reacting naturally in the chats they already use, while Charlie watches the plumbing, handles the routine quietly, and escalates only what truly needs you."
+
+---
+
+## How Charlie Works: Watch → Optionally Prompt → Auto-Handle → Escalate
+
+Every standing rule in Charlie follows the same four-beat loop, so behavior stays predictable, dignified, and quiet:
+
+1. **Watch (Proactive Upstream Triggers):** Charlie monitors connected sources and natural cadences—auto-forwarded CVS/MyChart emails, read-only card alerts over a spend threshold, shared family photo albums, Google Calendar, invited group chats, and passive engagement signals—never waiting for a parent to remember to reach out first.
+2. **Optionally Prompt (Parents Stay Reactive & In Charge):** When a decision or confirmation belongs to Mom or Dad, Charlie texts them first in WeChat, WhatsApp, or LINE in their preferred language (*"Mom, your blood pressure refill at CVS is ready for $18—want Thursday delivery? Reply Yes or No"*, or *"Dad, a $180 charge popped up from TechSupport LLC—was that you?"*). For purely reassuring or routine updates (a *"labs normal, $0 owed"* summary or a fake USPS email warning), no reply is even required.
+3. **Auto-Handle (Within Plain-English Guardrails):** Once a parent says yes—or when a task stays within pre-approved limits (delivering 4 sharp grandkids photos at 5:00 PM, auto-paying a confirmed refill under $25, or gently clarifying viral health misinformation in a community group chat)—Charlie settles it quietly and logs a short receipt.
+4. **Escalate (`Needs You`):** The moment something crosses a boundary—an unfamiliar charge a parent didn't recognize, a copay jump, a $50 clinic cancellation fee, an unacknowledged appointment reminder past 6 hours, or 3 days of unusual silence—Charlie stops immediately and pins a structured decision card for the adult child (with automatic backup handoff to a sibling on Family Guardian).
+
+---
+
+## The Adult-Child Control Room
+
+Instead of a noisy workflow builder or cluttered dashboard, Charlie gives adult children a single flat mobile app organized around four thumb-reach tabs:
+
+- **Chat:** Your plain-English command thread. Drop a note, forward an email, or tap into the composer to surface suggested prompts on demand. Every new instruction previews as **one inline-editable sentence plus 2–3 structured guardrail chips** (what to watch, whether to prompt a parent, and spend/timeout caps) before it can go live.
+- **Rules:** A calm, human-readable list of everything Charlie is currently allowed to do—such as *Scam & Spend Shield*, *Mom’s Pharmacy & Clinic Mail*, *Group Chat Fact-Check*, *Weekly Wellness Pulse*, *Dr. Lin & Ride Backup*, and *Daily Grandkids Digest*—each with a simple Pause switch and inline controls for caps, delivery times, silence windows, or sibling backup.
+- **Activity (with Pinned `Needs You`):** One unified timeline of blockers and receipts. Exceptions stay pinned at the top until you tap *Approve*, *Lock Card & Call*, *Hand Off to May*, or *Skip*, then settle cleanly into the chronological log (offering 1-tap **Save as Rule** right after recurring-worthy exceptions). Every Sunday evening, Activity also delivers the **Weekly Wellness Digest**—overall vibe, handled count, and a warm conversation starter for your next phone call, with zero private transcripts.
+- **Settings:** Appearance, **Family Circle** (primary operator and backup siblings), and upstream **Connections** (*Parents’ WeChat*, *Clinic & Pharmacy Email*, *Card & Spend Alerts*, *Google Calendar*, *Shared Photos Album*, *Virtual Card*). Plumbing stays completely out of the way—and only surfaces an attention dot or `Needs You` card when a connection genuinely needs action.
+
+---
+
+"I love talking to my son, but I know he is very busy with his job and the grandkids," says Mrs. Mei Chen, 72, a beta tester from Daly City. "I don't have to remember a new app or decode English clinic emails anymore. Charlie just messages me in Chinese when my prescription is ready or a fake link shows up, and asks if I want it taken care of. I still decide what happens—and when my son calls, we just talk about fun things."
+
+"My dad is in a lot of chat groups where people share health rumors that aren't true," adds Mr. Jorge Rodriguez, 55, whose father uses Charlie. "Charlie gently clears up the misinformation so I don't have to be the bad guy. And on my side, I only hear from Charlie when there's a real decision—like approving a fee or checking an unfamiliar charge."
+
 Charlie is available today in the United States and Canada, with launch support for English, Chinese (Simplified & Traditional), and Spanish, and Korean, Japanese, and Tagalog to follow. Families can get started at www.chatwithcharlie.com.
-Frequently Asked Questions
-Product & Experience
-1. Who is Charlie really built for? Charlie serves both generations, with the adult child as the primary operator and subscriber. It is especially helpful for families navigating busy schedules or immigrant households where language barriers make appointments, bills, and online scams harder to manage.
-2. Does this replace calling my parents? No—it protects those calls. By letting Charlie handle the friction (debunking group-chat rumors, checking suspicious links, reminding Dad about Dr. Lin, confirming refills), your actual conversations stay focused on catching up instead of tech support and logistics.
-3. Is this a spying tool? Can I read my parents' private messages? No. Privacy and dignity come first. You will never see raw transcripts of your parents’ conversations. You only receive high-level Wellness Digest summaries ("Mom seems in high spirits this week") and specific Needs You alerts ("We blocked a potential phishing link" or "Dr. Lin has a $50 cancellation fee").
-4. How do my parents use it? Do they need a new app? No new app and no passwords. If they can use WeChat, WhatsApp, or LINE, they can use Charlie—they simply add Charlie as a contact and text it like a friend.
-5. Where do I create new rules or automations? Right inside your Chat thread—never in a complex flowchart builder. Describe what you want in plain English (or tap Save as recurring rule right after handling an exception card). Charlie drafts a single-sentence guardrail card with clear caps and scope for you to confirm before it goes live.
-6. Why isn't there a dedicated "Needs You" tab or "Connections" tab? Because blocked items are ephemeral, and connections are plumbing. Pinning Needs You directly at the top of Activity eliminates duplicate state across tabs—once you resolve a blocker, it simply settles into the chronological receipt feed. Connections stay tucked behind the header Account & Access gear icon, and only surface in Needs You when an account actually needs your attention (like a 2FA prompt or expired login).
-7. What happens if Charlie hits an expired login or 2FA wall? Behind the scenes, Charlie refreshes account connections automatically with a simple per-account lock so tasks don't collide. When a token genuinely expires or a portal demands 2FA, Charlie stops immediately and pins a one-tap Reconnect card at the top of your Activity feed.
-8. You mentioned Charlie helps in group chats. How? Seniors often rely on community group chats (church, Mahjong, walking clubs) that can get noisy with rumors or bickering. When invited, Charlie acts as a calm, neutral referee—quietly fact-checking misinformation, summarizing long threads, and keeping plans organized.
-9. What happens in a real emergency or high-risk scam? If Charlie detects severe distress or a high-risk threat (such as a scammer asking for money), it immediately surfaces an urgent alert to the adult child so family members can step in personally.
-Pricing & Policies
-10. Is Charlie really free to try? Yes. Charlie Basic is free forever. Parents can chat with Charlie anytime, get basic reminders (medications, birthdays), and invite Charlie to group chats to help organize plans.
-11. Why upgrade to the Guardian Plan ($14.99/mo)? Think of Basic as a helpful Secretary and Guardian as a 24/7 Bodyguard & Chief of Staff. Guardian unlocks Scam Police (active malicious-link blocking), the Weekly Wellness Digest, real-time safety and Needs You escalation alerts, and agentic rule automation inside the adult-child Control Room (calendar, shared albums, and capped refills).
-12. My parents live together—do we need two subscriptions? If they share a phone or only one parent uses messaging, a single Guardian plan works. For most families, we recommend the Family Guardian Plan ($24.99/mo): it covers both parents on their own devices and lets multiple siblings share the Control Room and Wellness Digest so responsibility doesn't fall on one person.
-13. Are there hidden fees or message caps if Dad chats all day? No. Whether a parent sends 5 messages a day or 500, the price stays the same. We want Charlie to feel like a constant companion, not a metered utility.
-14. Is there a contract or annual option? There are no long-term contracts—plans are month-to-month, cancelable anytime from your Control Room, and backed by a 30-day money-back guarantee. If you prefer paying upfront, annual billing is $149/year (Guardian) or $249/year (Family Guardian)—effectively two months free.
+
+---
+
+## Frequently Asked Questions
+
+### Product & Experience
+
+1. **Who is Charlie really built for?**
+   Charlie serves both generations, with the adult child as the primary operator and subscriber. It is especially helpful for busy "sandwich generation" families and immigrant households where language barriers make clinic portals, bills, pharmacy refills, and online scams exhausting to manage from afar.
+
+2. **What do you mean by "parents are reactive and in charge, not proactive"?**
+   Most tools for seniors fail because they rely on parents remembering to open an app, forward a scam text, or snap a photo of a bill. Charlie flips that assumption: parents never have to initiate anything. Charlie watches connected upstream sources (forwarded clinic/pharmacy mail, card alerts, shared albums, group chats) and reaches out first with clear, respectful choices. Parents stay completely in charge—replying *"Yes"*, *"No"*, or picking a time—without ever carrying the burden of remembering a new workflow.
+
+3. **How does the `Watch → Optionally Prompt → Auto-Handle → Escalate` loop work in practice?**
+   Every rule defines four clear boundaries: (1) **Watch** an upstream source or schedule, (2) **Optionally Prompt** Mom or Dad in WeChat/WhatsApp/LINE when their preference or confirmation matters, (3) **Auto-Handle** routine items inside pre-approved caps, and (4) **Escalate** to the adult child's `Needs You` queue the moment a fee, price jump, scam risk, or unanswered timeout trips a guardrail.
+
+4. **Does this replace calling my parents?**
+   No—it protects those calls. By letting Charlie handle the friction (translating clinic emails, confirming refills, warning about scam links, clarifying group-chat rumors, reminding Dad about Dr. Lin), your real phone calls stay about love and catching up—even backed by a warm call starter in each Weekly Wellness Digest.
+
+5. **Is this a spying tool? Can I read my parents' private messages?**
+   No. Privacy and dignity come first. You never see raw transcripts of your parents’ 1:1 or group conversations. You only receive high-level Weekly Wellness Digest summaries (*"Mom & Dad were upbeat and active this week"*) and specific `Needs You` alerts when a real boundary is crossed (*"Unfamiliar $180 charge—Dad replied No"* or *"Dr. Lin has a $50 cancellation fee"*).
+
+6. **How do my parents use it? Do they need a new app?**
+   No new app, no login, and no habits to learn. If they use WeChat, WhatsApp, or LINE, they simply accept Charlie as a contact (and optionally invite Charlie to noisy community group chats). From then on, they just reply naturally whenever Charlie checks in.
+
+7. **Where do I create and tune rules?**
+   In **Chat**, by describing what you want in plain English—or in **Activity**, by tapping **Save as Rule** right after resolving a one-off exception. Every proposed rule previews one editable sentence plus 2–3 guardrail chips before it activates, and every active rule can be paused or tuned inline (dollar caps, delivery times, silence windows, sibling backup) inside the **Rules** tab.
+
+8. **Why is the Control Room structured as four bottom tabs (`Chat`, `Rules`, `Activity`, `Settings`) with no top toolbar?**
+   To keep every surface calm, flat, and thumb-friendly. Blocked items are ephemeral, so pinning `Needs You` directly at the top of **Activity** avoids duplicate queues and collapses cleanly to Inbox Zero once resolved. Account connections and Family Circle settings live quietly in **Settings**, surfacing an indicator only when a connection genuinely needs attention.
+
+9. **What happens if a parent doesn't reply, or an account login expires?**
+   If a parent doesn't acknowledge a time-sensitive prompt within your set window (for example, 6 hours on an appointment reminder) or asks for physical help like a ride, Charlie escalates to your `Needs You` queue—and on Family Guardian, can automatically offer handoff to a backup sibling (like a sister or brother) if you're tied up. Similarly, if an upstream token expires or hits 2FA, Charlie uses per-account refresh locks to avoid collisions and pins a single one-tap `Reconnect` card.
+
+10. **How does Scam Police work if parents don't remember to forward sketchy texts?**
+    Instead of relying only on parents remembering to forward messages, Charlie watches upstream signals—suspicious billing/phishing emails via read-only forwarding filters, unfamiliar card/spend alerts over your threshold, and links shared in invited group chats. Charlie warns Mom or Dad proactively in WeChat (*"That USPS email is fake—safe to ignore"*) or asks a 1-word verification (*"Was this $180 charge you?"*), and escalates urgently to you if money is at risk or a parent says no. *(If a parent does forward a suspicious text manually, Charlie checks that instantly too.)*
+
+11. **How does Charlie handle noisy group chats without feeling intrusive?**
+    In invited community or family chats (Mahjong, walking clubs, extended family), Charlie stays silent during normal banter and steps in only on high-confidence medical misinformation or scam links—clarifying warmly and neutrally in the group's language without embarrassing anyone. No group transcripts are shared with adult children; Charlie only flags you if a parent separately indicates a real health or financial risk (like stopping prescribed medication).
+
+### Pricing & Policies
+
+12. **Is Charlie really free to try?**
+    Yes. **Charlie Basic** is free forever. Parents can chat with Charlie anytime, receive basic appointment and birthday reminders, and invite Charlie to group chats to help keep plans organized.
+
+13. **Why upgrade to the Guardian Plan ($14.99/mo)?**
+    Think of Basic as a helpful Secretary and Guardian as a 24/7 Bodyguard & Chief of Staff. Guardian unlocks **Scam & Spend Shield** (upstream email/card/group scam monitoring), the **Weekly Wellness Digest** with early silence/drift alerts, real-time `Needs You` escalations, and full `Watch → Optionally Prompt → Auto-Handle → Escalate` rule automation (clinic/pharmacy mail, calendar, shared albums, and capped refills).
+
+14. **My parents live together—do we need two subscriptions?**
+    If they share a phone or only one parent uses messaging, a single Guardian plan works. For most families, we recommend the **Family Guardian Plan ($24.99/mo)**: it covers both parents on their own devices and unlocks **Family Circle**, letting multiple siblings share the Control Room, Wellness Digest, and automatic backup handoffs so care never falls on one person alone.
+
+15. **Are there hidden fees or message caps if Dad chats all day?**
+    No. Whether a parent exchanges 5 messages a day or 500, the price stays the same. Charlie is designed to feel like a steady family presence, not a metered utility.
+
+16. **Is there a contract or annual option?**
+    No long-term contracts—plans are month-to-month, cancelable anytime from **Settings**, and backed by a 30-day money-back guarantee. Annual billing is **$149/year** (Guardian) or **$249/year** (Family Guardian)—effectively two months free.
