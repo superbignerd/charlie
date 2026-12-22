@@ -24,6 +24,10 @@ interface FeedTabProps {
   onSaveSuggestedRule: (entryId: string) => void
 }
 
+type UnifiedFeedItem =
+  | { type: 'need'; data: NeedItem }
+  | { type: 'entry'; data: FeedEntry }
+
 const DAY_GROUPS: FeedDayGroup[] = ['Today', 'Yesterday', 'Sunday']
 
 function ActorBadge({
@@ -88,6 +92,14 @@ export function FeedTab({
     }, 220)
   }
 
+  const unified: UnifiedFeedItem[] =
+    filter === 'needs'
+      ? needsYou.map((item) => ({ type: 'need', data: item }))
+      : [
+          ...needsYou.map((item): UnifiedFeedItem => ({ type: 'need', data: item })),
+          ...entries.map((item): UnifiedFeedItem => ({ type: 'entry', data: item })),
+        ]
+
   return (
     <div className="anim-enter space-y-4">
       {/* Stream Header */}
@@ -123,75 +135,9 @@ export function FeedTab({
         </div>
       </div>
 
-      {/* Pinned Needs You Stream */}
-      {openCount > 0 ? (
-        <section className="space-y-2.5">
-          <div className="flex items-center gap-1.5 px-0.5">
-            <span className="w-1.5 h-1.5 rounded-full status-gate-bg" />
-            <span className="type-eyebrow status-gate-text">
-              Needs You · {openCount}
-            </span>
-          </div>
-
-          {needsYou.map((item) => (
-            <article
-              key={item.id}
-              id={`need-${item.id}`}
-              className={`needs-card rounded-2xl p-3.5 ${
-                resolvingIds[item.id] ? 'resolving-card' : ''
-              }`}
-            >
-              <div className="flex items-center gap-2.5 mb-2">
-                <ActorBadge actor={item.actor} tone="gate" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="type-meta font-semibold text-slate-900 dark:text-white truncate">
-                      {item.actor} · {item.chip}
-                    </span>
-                    <span className="type-meta text-slate-400 shrink-0">
-                      {item.time}
-                    </span>
-                  </div>
-                  <p className="type-meta text-slate-500 dark:text-slate-400 truncate">
-                    {item.source}
-                  </p>
-                </div>
-              </div>
-
-              <h2 className="type-heading text-slate-900 dark:text-white mb-1">
-                {item.title}
-              </h2>
-              <p className="type-body text-slate-600 dark:text-slate-300 mb-2.5">
-                {item.body}
-              </p>
-
-              {item.parentQuote && (
-                <p className="type-meta font-medium text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.06] rounded-xl px-2.5 py-1.5 mb-3">
-                  {item.parentQuote}
-                </p>
-              )}
-
-              <div className="flex flex-wrap gap-1.5">
-                {item.actions.map((action) => (
-                  <button
-                    key={action.label}
-                    type="button"
-                    onClick={() => handleActionClick(item.id, action)}
-                    className={`need-btn btn-tap type-control font-semibold px-3 py-1.5 rounded-lg cursor-pointer ${
-                      action.primary
-                        ? 'accent-solid'
-                        : 'surface-card text-slate-700 dark:text-slate-200'
-                    }`}
-                  >
-                    {action.label}
-                  </button>
-                ))}
-              </div>
-            </article>
-          ))}
-        </section>
-      ) : (
-        <div className="anim-enter surface-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2">
+      {/* Empty state when filtered to Needs You with 0 open */}
+      {filter === 'needs' && openCount === 0 && (
+        <div className="anim-enter surface-card rounded-2xl px-3.5 py-3 flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
           <span className="type-control font-medium status-ok-text">
             Inbox zero · Nothing waiting on you
@@ -199,19 +145,86 @@ export function FeedTab({
         </div>
       )}
 
-      {/* Chronological Feed Stream Grouped by Day */}
-      {filter === 'all' &&
-        DAY_GROUPS.map((day) => {
-          const dayItems = entries.filter((e) => e.dayGroup === day)
-          if (dayItems.length === 0) return null
+      {/* Unified Chronological Feed Grouped by Day */}
+      {DAY_GROUPS.map((day) => {
+        const dayItems = unified
+          .filter((item) => item.data.dayGroup === day)
+          .sort((a, b) => b.data.sortOrder - a.data.sortOrder)
 
-          return (
-            <section key={day} className="space-y-2.5">
-              <p className="type-eyebrow text-slate-500 dark:text-slate-400 px-0.5">
-                {day}
-              </p>
+        if (dayItems.length === 0) return null
 
-              {dayItems.map((item) => (
+        return (
+          <section key={day} className="space-y-2.5">
+            <p className="type-eyebrow text-slate-500 dark:text-slate-400 px-0.5">
+              {day}
+            </p>
+
+            {dayItems.map((wrapped) => {
+              if (wrapped.type === 'need') {
+                const item = wrapped.data
+                return (
+                  <article
+                    key={item.id}
+                    id={`need-${item.id}`}
+                    className={`needs-card rounded-2xl p-3.5 ${
+                      resolvingIds[item.id] ? 'resolving-card' : ''
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5 mb-2">
+                      <ActorBadge actor={item.actor} tone="gate" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="type-meta font-semibold text-slate-900 dark:text-white truncate">
+                            {item.actor}{' '}
+                            <span className="status-gate-text">
+                              · Needs You · {item.chip}
+                            </span>
+                          </span>
+                          <span className="type-meta text-slate-400 shrink-0">
+                            {item.time}
+                          </span>
+                        </div>
+                        <p className="type-meta text-slate-500 dark:text-slate-400 truncate">
+                          {item.source}
+                        </p>
+                      </div>
+                    </div>
+
+                    <h2 className="type-heading text-slate-900 dark:text-white mb-1">
+                      {item.title}
+                    </h2>
+                    <p className="type-body text-slate-600 dark:text-slate-300 mb-2.5">
+                      {item.body}
+                    </p>
+
+                    {item.parentQuote && (
+                      <p className="type-meta font-medium text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.06] rounded-xl px-2.5 py-1.5 mb-3">
+                        {item.parentQuote}
+                      </p>
+                    )}
+
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.actions.map((action) => (
+                        <button
+                          key={action.label}
+                          type="button"
+                          onClick={() => handleActionClick(item.id, action)}
+                          className={`need-btn btn-tap type-control font-semibold px-3 py-1.5 rounded-lg cursor-pointer ${
+                            action.primary
+                              ? 'accent-solid'
+                              : 'surface-card text-slate-700 dark:text-slate-200'
+                          }`}
+                        >
+                          {action.label}
+                        </button>
+                      ))}
+                    </div>
+                  </article>
+                )
+              }
+
+              const item = wrapped.data
+              return (
                 <article
                   key={item.id}
                   className="surface-card rounded-2xl p-3.5"
@@ -258,10 +271,9 @@ export function FeedTab({
                     <div className="grid grid-cols-3 gap-1.5 mt-2.5">
                       {item.photos.map((src, idx) => (
                         <img
-                          key={src}
+                          key={idx}
                           src={src}
                           alt={`Shared family photo ${idx + 1}`}
-                          loading="lazy"
                           className="w-full aspect-[4/3] object-cover rounded-xl bg-slate-200 dark:bg-slate-800"
                         />
                       ))}
@@ -301,10 +313,11 @@ export function FeedTab({
                     </div>
                   )}
                 </article>
-              ))}
-            </section>
-          )
-        })}
+              )
+            })}
+          </section>
+        )
+      })}
     </div>
   )
 }

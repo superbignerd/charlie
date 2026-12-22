@@ -51,6 +51,8 @@ export interface NeedAction {
 
 export interface NeedItem {
   id: string
+  dayGroup: FeedDayGroup
+  sortOrder: number
   actor: FeedActor
   source: string
   title: string
@@ -64,6 +66,7 @@ export interface NeedItem {
 export interface FeedEntry {
   id: string
   dayGroup: FeedDayGroup
+  sortOrder: number
   actor: FeedActor
   source: string
   chip: string

@@ -93,6 +93,7 @@ export function useCharlieState() {
         {
           id: `f-${Date.now()}`,
           dayGroup: 'Today',
+          sortOrder: Date.now(),
           actor: existingNeed?.actor ?? 'Charlie',
           source: existingNeed?.source ?? 'Control Room',
           chip,
@@ -455,6 +456,7 @@ export function useCharlieState() {
             {
               id: `f-${Date.now()}`,
               dayGroup: 'Today',
+              sortOrder: Date.now(),
               actor: 'Charlie',
               source: 'Settings',
               chip: 'Synced',
@@ -471,6 +473,8 @@ export function useCharlieState() {
             return [
               {
                 id: 'gcal-reconnect',
+                dayGroup: 'Today',
+                sortOrder: Date.now(),
                 actor: 'Charlie',
                 source: 'Google Calendar',
                 title: 'Google Calendar token expired',

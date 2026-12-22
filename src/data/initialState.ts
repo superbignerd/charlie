@@ -1,3 +1,6 @@
+import bakingPhoto from '../assets/photos/baking.jpg?inline'
+import bikePhoto from '../assets/photos/bike.jpg?inline'
+import soccerPhoto from '../assets/photos/soccer.jpg?inline'
 import type {
   ChatMessage,
   ConnectedAccount,
@@ -65,6 +68,8 @@ export const INITIAL_MESSAGES: ChatMessage[] = [
 export const INITIAL_NEEDS_YOU: NeedItem[] = [
   {
     id: 'scam-charge',
+    dayGroup: 'Today',
+    sortOrder: 938,
     actor: 'Dad',
     source: 'Card Alert · WeChat',
     title: 'Unfamiliar $180 charge',
@@ -88,7 +93,40 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
     ],
   },
   {
+    id: 'dr-lin-fee',
+    dayGroup: 'Today',
+    sortOrder: 926,
+    actor: 'Dad',
+    source: 'Dr. Lin Clinic',
+    title: 'Dr. Lin · $50 cancellation fee',
+    chip: 'Fee Gate',
+    time: '9:26 AM',
+    body: 'Clinic requires a $50 cancellation fee agreement for Wed Dec 30 at 10:30 AM.',
+    actions: [
+      {
+        label: 'Approve',
+        primary: true,
+        result: 'Approved $50 fee · Dr. Lin Dec 30',
+        chip: 'Confirmed',
+      },
+      {
+        label: 'Ask Me to Call',
+        primary: false,
+        result: 'Queued manual call to Dr. Lin',
+        chip: 'Calling',
+      },
+      {
+        label: 'Skip',
+        primary: false,
+        result: 'Skipped Dr. Lin booking',
+        chip: 'Skipped',
+      },
+    ],
+  },
+  {
     id: 'cvs-copay',
+    dayGroup: 'Today',
+    sortOrder: 918,
     actor: 'Mom',
     source: 'CVS Email · WeChat',
     title: 'CVS refill copay rose $10 → $18',
@@ -124,36 +162,9 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
     ],
   },
   {
-    id: 'dr-lin-fee',
-    actor: 'Dad',
-    source: 'Dr. Lin Clinic',
-    title: 'Dr. Lin · $50 cancellation fee',
-    chip: 'Fee Gate',
-    time: '9:26 AM',
-    body: 'Clinic requires a $50 cancellation fee agreement for Wed Dec 30 at 10:30 AM.',
-    actions: [
-      {
-        label: 'Approve',
-        primary: true,
-        result: 'Approved $50 fee · Dr. Lin Dec 30',
-        chip: 'Confirmed',
-      },
-      {
-        label: 'Ask Me to Call',
-        primary: false,
-        result: 'Queued manual call to Dr. Lin',
-        chip: 'Calling',
-      },
-      {
-        label: 'Skip',
-        primary: false,
-        result: 'Skipped Dr. Lin booking',
-        chip: 'Skipped',
-      },
-    ],
-  },
-  {
     id: 'dad-unacked',
+    dayGroup: 'Today',
+    sortOrder: 340,
     actor: 'Dad',
     source: 'WeChat Reminder',
     title: 'No reply on T-1 reminder (6h)',
@@ -187,6 +198,7 @@ export const INITIAL_FEED_ENTRIES: FeedEntry[] = [
   {
     id: 'f-lin-slot',
     dayGroup: 'Today',
+    sortOrder: 914,
     actor: 'Dad',
     source: 'Calendar · WeChat',
     chip: 'Scheduled',
@@ -196,21 +208,9 @@ export const INITIAL_FEED_ENTRIES: FeedEntry[] = [
     time: '9:14 AM',
   },
   {
-    id: 'f-digest',
-    dayGroup: 'Yesterday',
-    kind: 'photo-digest',
-    actor: 'Mom',
-    source: 'Shared Album · WeChat',
-    chip: 'Photo Digest',
-    title: 'Sent 3 grandkids photos to Parents WeChat',
-    meta: 'Daily 5:00 PM digest · Skipped 2 school flyers',
-    photos: ['/photos/soccer.jpg', '/photos/baking.jpg', '/photos/bike.jpg'],
-    parentQuote: 'Mom reacted ❤️ · "Look how big he got!"',
-    time: '5:00 PM',
-  },
-  {
     id: 'f-group',
     dayGroup: 'Yesterday',
+    sortOrder: 2014,
     actor: 'Mom',
     source: 'Mahjong Group Chat',
     chip: 'Fact-Check',
@@ -219,8 +219,23 @@ export const INITIAL_FEED_ENTRIES: FeedEntry[] = [
     time: '8:14 PM',
   },
   {
+    id: 'f-digest',
+    dayGroup: 'Yesterday',
+    sortOrder: 1700,
+    kind: 'photo-digest',
+    actor: 'Mom',
+    source: 'Shared Album · WeChat',
+    chip: 'Photo Digest',
+    title: 'Sent 3 grandkids photos to Parents WeChat',
+    meta: 'Daily 5:00 PM digest · Skipped 2 school flyers',
+    photos: [soccerPhoto, bakingPhoto, bikePhoto],
+    parentQuote: 'Mom reacted ❤️ · "Look how big he got!"',
+    time: '5:00 PM',
+  },
+  {
     id: 'f-scam',
     dayGroup: 'Yesterday',
+    sortOrder: 1605,
     actor: 'Mom',
     source: 'Email Filter · WeChat',
     chip: 'Scam Blocked',
@@ -231,6 +246,7 @@ export const INITIAL_FEED_ENTRIES: FeedEntry[] = [
   {
     id: 'f-wellness',
     dayGroup: 'Sunday',
+    sortOrder: 1800,
     kind: 'wellness-digest',
     actor: 'Mom & Dad',
     source: 'Weekly Wellness Pulse',
