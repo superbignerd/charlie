@@ -198,7 +198,7 @@ export function FeedTab({
                   <article
                     key={item.id}
                     id={`need-${item.id}`}
-                    className={`px-4 py-3.5 bg-[#FCF8F2]/85 dark:bg-[#1F1B16]/70 border-b border-[#C9924A]/22 ${
+                    className={`pl-[13px] pr-4 py-3.5 bg-[#FDF1DE] dark:bg-[#2B2114]/95 border-l-[3px] border-l-[#C9924A] border-b border-b-[#C9924A]/30 ${
                       resolvingIds[item.id] ? 'resolving-card' : ''
                     }`}
                   >
@@ -209,10 +209,10 @@ export function FeedTab({
                           <span className="type-meta font-semibold text-slate-900 dark:text-white truncate">
                             {item.actor}{' '}
                             <span className="status-gate-text">
-                              · Needs You · {item.chip}
+                              · {item.chip}
                             </span>
                           </span>
-                          <span className="type-meta text-slate-400 shrink-0">
+                          <span className="type-meta text-slate-500 dark:text-slate-400 shrink-0">
                             {item.time}
                           </span>
                         </div>

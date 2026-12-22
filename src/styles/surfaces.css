@@ -77,14 +77,14 @@
 }
 
 .needs-card {
-  background: rgba(252, 248, 242, 0.92);
-  border: 1px solid rgba(201, 146, 74, 0.30);
-  box-shadow: 0 4px 16px -8px rgba(201, 146, 74, 0.16);
+  background: #fdf1de;
+  border: 1px solid rgba(201, 146, 74, 0.38);
+  box-shadow: 0 4px 16px -8px rgba(201, 146, 74, 0.18);
 }
 .dark .needs-card {
-  background: rgba(31, 27, 22, 0.78);
-  border: 1px solid rgba(201, 146, 74, 0.28);
-  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.42);
+  background: rgba(43, 33, 20, 0.94);
+  border: 1px solid rgba(201, 146, 74, 0.36);
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.45);
 }
 
 /* Transitions & micro-interactions */

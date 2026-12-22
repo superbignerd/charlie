@@ -53,7 +53,7 @@ export function ChatTab({
                     message.resolved ? 'status-ok-text' : 'status-gate-text'
                   }`}
                 >
-                  {message.resolved ? 'Resolved' : 'Needs You · Fee Gate'}
+                  {message.resolved ? 'Resolved' : 'Fee Gate'}
                 </span>
                 <span className="type-meta text-slate-400">{message.time}</span>
               </div>
