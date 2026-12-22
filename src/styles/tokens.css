@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    letter-spacing: -0.014em;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Primary refined slate-indigo accent utility */
+.accent-solid {
+  background: #3a4b6e;
+  border: 1px solid rgba(58, 75, 110, 0.9);
+  color: #ffffff;
+}
+.accent-solid:hover {
+  background: #31405f;
+}
+.dark .accent-solid {
+  background: #6e85b2;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #0b0d12;
+}
+.dark .accent-solid:hover {
+  background: #7c92bc;
+}
+
+.accent-text {
+  color: #3a4b6e;
+}
+.dark .accent-text {
+  color: #93a7ce;
+}
+
+/* Semantic muted sage & ochre */
+.status-ok-text {
+  color: #3a7a65;
+}
+.dark .status-ok-text {
+  color: #6db39b;
+}
+.status-ok-bg {
+  background: #4e9a81;
+}
+.status-gate-text {
+  color: #9c6e31;
+}
+.dark .status-gate-text {
+  color: #c9924a;
+}
+.status-gate-bg {
+  background: #c9924a;
+}
+
+/* Clean minimal range slider */
+input[type='range'].calm-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.35);
+  outline: none;
+}
+input[type='range'].calm-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #3a4b6e;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.dark input[type='range'].calm-slider::-webkit-slider-thumb {
+  background: #6e85b2;
+  border: 2px solid #0b0d12;
+}

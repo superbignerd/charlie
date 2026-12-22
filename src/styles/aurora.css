@@ -1,0 +1,117 @@
+/* =========================================================================
+   REFINED ATMOSPHERIC AURORA GRADIENT BLUR BACKDROP
+   ========================================================================= */
+.stage-aurora {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(50% 45% at 20% 15%, rgba(59, 77, 112, 0.22) 0%, transparent 68%),
+    radial-gradient(45% 45% at 80% 25%, rgba(78, 67, 104, 0.20) 0%, transparent 68%),
+    radial-gradient(50% 40% at 50% 85%, rgba(91, 69, 84, 0.14) 0%, transparent 72%);
+}
+html:not(.dark) .stage-aurora {
+  background:
+    radial-gradient(55% 45% at 20% 15%, rgba(148, 168, 201, 0.28) 0%, transparent 68%),
+    radial-gradient(45% 45% at 80% 25%, rgba(182, 174, 202, 0.26) 0%, transparent 68%),
+    radial-gradient(50% 40% at 50% 85%, rgba(216, 198, 200, 0.24) 0%, transparent 72%);
+}
+
+/* Realistic iPhone 16 Pro titanium bezel */
+.phone-bezel {
+  background: linear-gradient(145deg, #32353d 0%, #17191e 42%, #0f1014 75%, #272a31 100%);
+  box-shadow:
+    0 40px 90px -24px rgba(0, 0, 0, 0.78),
+    0 14px 30px -14px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+html:not(.dark) .phone-bezel {
+  box-shadow:
+    0 34px 74px -24px rgba(15, 23, 42, 0.26),
+    0 12px 28px -12px rgba(15, 23, 42, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+/* Drifting aurora mesh orbs inside the app viewport */
+.aurora-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(105px);
+  opacity: 0.28;
+  will-change: transform;
+}
+html:not(.dark) .aurora-orb {
+  opacity: 0.28;
+}
+
+.orb-cobalt {
+  width: 280px;
+  height: 280px;
+  top: -95px;
+  left: -65px;
+  background: radial-gradient(circle, #4a5f8a 0%, #3b4d70 55%, transparent 78%);
+  animation: driftA 16s ease-in-out infinite alternate;
+}
+html:not(.dark) .orb-cobalt {
+  background: radial-gradient(circle, #94a8c9 0%, #b0c0d9 55%, transparent 78%);
+}
+
+.orb-violet {
+  width: 270px;
+  height: 270px;
+  top: -55px;
+  right: -85px;
+  background: radial-gradient(circle, #4e4368 0%, #3f3654 58%, transparent 80%);
+  animation: driftB 19s ease-in-out infinite alternate;
+}
+html:not(.dark) .orb-violet {
+  background: radial-gradient(circle, #b6aeca 0%, #c9c3d9 58%, transparent 80%);
+}
+
+.orb-magenta {
+  width: 250px;
+  height: 250px;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, #5b4554 0%, #4a3945 58%, transparent 80%);
+  opacity: 0.24;
+  animation: driftC 22s ease-in-out infinite alternate;
+}
+html:not(.dark) .orb-magenta {
+  background: radial-gradient(circle, #d8c6c8 0%, #e3d6d7 58%, transparent 80%);
+  opacity: 0.28;
+}
+
+@keyframes driftA {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(34px, 28px) scale(1.1);
+  }
+}
+@keyframes driftB {
+  0% {
+    transform: translate(0, 0) scale(1.04);
+  }
+  100% {
+    transform: translate(-28px, 38px) scale(0.95);
+  }
+}
+@keyframes driftC {
+  0% {
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    transform: translate(-42%, -34px) scale(1.12);
+  }
+}
