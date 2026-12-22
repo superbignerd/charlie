@@ -135,8 +135,3 @@
   border-width: 0 !important;
   overflow: hidden;
 }
-
-.toast-show {
-  opacity: 1 !important;
-  transform: translate(-50%, 0) !important;
-}
