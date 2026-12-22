@@ -1,5 +1,5 @@
 import type { TabId } from '../types/charlie'
-import { ChatIcon, ClockIcon, GearIcon, SlidersIcon } from './Icons'
+import { ChatIcon, FeedIcon, GearIcon, SlidersIcon } from './Icons'
 
 interface BottomNavProps {
   activeTab: TabId
@@ -27,6 +27,26 @@ export function BottomNav({
       >
         <div className="grid grid-cols-4 gap-1">
           <button
+            id="tab-feed"
+            type="button"
+            onClick={() => onSelectTab('feed')}
+            className={tabClass('feed')}
+          >
+            <span className="relative inline-flex">
+              <FeedIcon className="w-[17px] h-[17px]" />
+              {openNeedsCount > 0 && (
+                <span
+                  id="feed-badge"
+                  className="tabular-nums absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full status-gate-bg text-slate-950 text-[10px] font-bold flex items-center justify-center leading-none"
+                >
+                  {openNeedsCount}
+                </span>
+              )}
+            </span>
+            <span>Feed</span>
+          </button>
+
+          <button
             id="tab-chat"
             type="button"
             onClick={() => onSelectTab('chat')}
@@ -44,26 +64,6 @@ export function BottomNav({
           >
             <SlidersIcon className="w-[17px] h-[17px]" />
             <span>Rules</span>
-          </button>
-
-          <button
-            id="tab-activity"
-            type="button"
-            onClick={() => onSelectTab('activity')}
-            className={tabClass('activity')}
-          >
-            <span className="relative inline-flex">
-              <ClockIcon className="w-[17px] h-[17px]" />
-              {openNeedsCount > 0 && (
-                <span
-                  id="activity-badge"
-                  className="tabular-nums absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full status-gate-bg text-slate-950 text-[10px] font-bold flex items-center justify-center leading-none"
-                >
-                  {openNeedsCount}
-                </span>
-              )}
-            </span>
-            <span>Activity</span>
           </button>
 
           <button

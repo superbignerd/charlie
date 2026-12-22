@@ -122,6 +122,24 @@ export function ChatIcon({ className = 'w-4 h-4' }: IconProps) {
   )
 }
 
+export function FeedIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="4" y="4" width="16" height="6" rx="2" />
+      <rect x="4" y="14" width="16" height="6" rx="2" />
+    </svg>
+  )
+}
+
 export function ClockIcon({ className = 'w-4 h-4' }: IconProps) {
   return (
     <svg

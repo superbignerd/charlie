@@ -1,0 +1,310 @@
+import { useState } from 'react'
+import type {
+  FeedActor,
+  FeedDayGroup,
+  FeedEntry,
+  FeedFilter,
+  NeedAction,
+  NeedItem,
+  ProposedRulePayload,
+} from '../../types/charlie'
+
+interface FeedTabProps {
+  filter: FeedFilter
+  needsYou: NeedItem[]
+  entries: FeedEntry[]
+  onChangeFilter: (filter: FeedFilter) => void
+  onResolveNeed: (
+    needId: string,
+    resultText: string,
+    chip?: string,
+    reconnectGoogle?: boolean,
+    suggestRule?: ProposedRulePayload,
+  ) => void
+  onSaveSuggestedRule: (entryId: string) => void
+}
+
+const DAY_GROUPS: FeedDayGroup[] = ['Today', 'Yesterday', 'Sunday']
+
+function ActorBadge({
+  actor,
+  tone = 'neutral',
+}: {
+  actor: FeedActor
+  tone?: 'gate' | 'neutral' | 'accent'
+}) {
+  const initials =
+    actor === 'Mom & Dad' ? 'M·D' : actor === 'Charlie' ? 'C' : actor[0]
+
+  const toneClass =
+    tone === 'gate'
+      ? 'bg-[#C9924A]/18 status-gate-text'
+      : tone === 'accent'
+        ? 'bg-[#6E85B2]/18 accent-text'
+        : 'bg-slate-500/12 text-slate-700 dark:text-slate-200'
+
+  return (
+    <span
+      className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center type-meta font-semibold tracking-tight ${toneClass}`}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  )
+}
+
+export function FeedTab({
+  filter,
+  needsYou,
+  entries,
+  onChangeFilter,
+  onResolveNeed,
+  onSaveSuggestedRule,
+}: FeedTabProps) {
+  const [resolvingIds, setResolvingIds] = useState<Record<string, boolean>>({})
+  const openCount = needsYou.length
+
+  const filters: { id: FeedFilter; label: string }[] = [
+    { id: 'all', label: 'All' },
+    { id: 'needs', label: `Needs You (${openCount})` },
+  ]
+
+  const handleActionClick = (needId: string, action: NeedAction) => {
+    if (resolvingIds[needId]) return
+    setResolvingIds((prev) => ({ ...prev, [needId]: true }))
+    window.setTimeout(() => {
+      onResolveNeed(
+        needId,
+        action.result,
+        action.chip,
+        action.reconnectGoogle,
+        action.suggestRule,
+      )
+      setResolvingIds((prev) => {
+        const next = { ...prev }
+        delete next[needId]
+        return next
+      })
+    }, 220)
+  }
+
+  return (
+    <div className="anim-enter space-y-4">
+      {/* Stream Header */}
+      <div className="flex items-start justify-between gap-2 px-0.5">
+        <div>
+          <div className="flex items-center gap-1.5">
+            <h1 className="type-title text-slate-900 dark:text-white">Feed</h1>
+            <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
+          </div>
+          <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
+            {openCount > 0
+              ? `${openCount} need${openCount > 1 ? '' : 's'} you · Mom & Dad active`
+              : 'All caught up · Mom & Dad on track'}
+          </p>
+        </div>
+
+        <div className="liquid-glass rounded-full p-0.5 flex items-center gap-0.5 shrink-0">
+          {filters.map((f) => {
+            const active = filter === f.id
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => onChangeFilter(f.id)}
+                className={`btn-tap shrink-0 type-control font-medium px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                  active ? 'accent-solid' : 'text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {f.label}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {/* Pinned Needs You Stream */}
+      {openCount > 0 ? (
+        <section className="space-y-2.5">
+          <div className="flex items-center gap-1.5 px-0.5">
+            <span className="w-1.5 h-1.5 rounded-full status-gate-bg" />
+            <span className="type-eyebrow status-gate-text">
+              Needs You · {openCount}
+            </span>
+          </div>
+
+          {needsYou.map((item) => (
+            <article
+              key={item.id}
+              id={`need-${item.id}`}
+              className={`needs-card rounded-2xl p-3.5 ${
+                resolvingIds[item.id] ? 'resolving-card' : ''
+              }`}
+            >
+              <div className="flex items-center gap-2.5 mb-2">
+                <ActorBadge actor={item.actor} tone="gate" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="type-meta font-semibold text-slate-900 dark:text-white truncate">
+                      {item.actor} · {item.chip}
+                    </span>
+                    <span className="type-meta text-slate-400 shrink-0">
+                      {item.time}
+                    </span>
+                  </div>
+                  <p className="type-meta text-slate-500 dark:text-slate-400 truncate">
+                    {item.source}
+                  </p>
+                </div>
+              </div>
+
+              <h2 className="type-heading text-slate-900 dark:text-white mb-1">
+                {item.title}
+              </h2>
+              <p className="type-body text-slate-600 dark:text-slate-300 mb-2.5">
+                {item.body}
+              </p>
+
+              {item.parentQuote && (
+                <p className="type-meta font-medium text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.06] rounded-xl px-2.5 py-1.5 mb-3">
+                  {item.parentQuote}
+                </p>
+              )}
+
+              <div className="flex flex-wrap gap-1.5">
+                {item.actions.map((action) => (
+                  <button
+                    key={action.label}
+                    type="button"
+                    onClick={() => handleActionClick(item.id, action)}
+                    className={`need-btn btn-tap type-control font-semibold px-3 py-1.5 rounded-lg cursor-pointer ${
+                      action.primary
+                        ? 'accent-solid'
+                        : 'surface-card text-slate-700 dark:text-slate-200'
+                    }`}
+                  >
+                    {action.label}
+                  </button>
+                ))}
+              </div>
+            </article>
+          ))}
+        </section>
+      ) : (
+        <div className="anim-enter surface-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
+          <span className="type-control font-medium status-ok-text">
+            Inbox zero · Nothing waiting on you
+          </span>
+        </div>
+      )}
+
+      {/* Chronological Feed Stream Grouped by Day */}
+      {filter === 'all' &&
+        DAY_GROUPS.map((day) => {
+          const dayItems = entries.filter((e) => e.dayGroup === day)
+          if (dayItems.length === 0) return null
+
+          return (
+            <section key={day} className="space-y-2.5">
+              <p className="type-eyebrow text-slate-500 dark:text-slate-400 px-0.5">
+                {day}
+              </p>
+
+              {dayItems.map((item) => (
+                <article
+                  key={item.id}
+                  className="surface-card rounded-2xl p-3.5"
+                >
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <ActorBadge
+                      actor={item.actor}
+                      tone={
+                        item.kind === 'wellness-digest' ? 'accent' : 'neutral'
+                      }
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="type-meta font-semibold text-slate-900 dark:text-white truncate">
+                          {item.actor}{' '}
+                          <span
+                            className={
+                              item.kind === 'wellness-digest'
+                                ? 'accent-text'
+                                : 'status-ok-text'
+                            }
+                          >
+                            · {item.chip}
+                          </span>
+                        </span>
+                        <span className="type-meta text-slate-400 shrink-0">
+                          {item.time}
+                        </span>
+                      </div>
+                      <p className="type-meta text-slate-500 dark:text-slate-400 truncate">
+                        {item.source}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="type-heading text-slate-900 dark:text-white">
+                    {item.title}
+                  </p>
+                  <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
+                    {item.meta}
+                  </p>
+
+                  {item.photos && item.photos.length > 0 && (
+                    <div className="grid grid-cols-3 gap-1.5 mt-2.5">
+                      {item.photos.map((src, idx) => (
+                        <img
+                          key={src}
+                          src={src}
+                          alt={`Shared family photo ${idx + 1}`}
+                          loading="lazy"
+                          className="w-full aspect-[4/3] object-cover rounded-xl bg-slate-200 dark:bg-slate-800"
+                        />
+                      ))}
+                    </div>
+                  )}
+
+                  {item.parentQuote && (
+                    <p className="mt-2.5 type-meta font-medium text-slate-700 dark:text-slate-200 bg-slate-900/5 dark:bg-white/[0.05] rounded-xl px-2.5 py-1.5">
+                      {item.parentQuote}
+                    </p>
+                  )}
+
+                  {item.callStarter && (
+                    <p className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.07] type-body text-slate-700 dark:text-slate-200">
+                      {item.callStarter}
+                    </p>
+                  )}
+
+                  {item.suggestedRule && (
+                    <div className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between gap-2">
+                      <span className="type-meta text-slate-500 dark:text-slate-400 truncate">
+                        {item.suggestedRule.title}
+                      </span>
+                      {item.suggestedRuleSaved ? (
+                        <span className="type-eyebrow status-ok-text shrink-0">
+                          Saved
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onSaveSuggestedRule(item.id)}
+                          className="btn-tap accent-solid type-control font-semibold px-2.5 py-1 rounded-lg shrink-0 cursor-pointer"
+                        >
+                          Save as Rule
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </article>
+              ))}
+            </section>
+          )
+        })}
+    </div>
+  )
+}

@@ -3,8 +3,8 @@ import { BottomNav } from './components/BottomNav'
 import { ChatComposer } from './components/ChatComposer'
 import { PhoneFrame } from './components/PhoneFrame'
 import { Toast } from './components/Toast'
-import { ActivityTab } from './components/tabs/ActivityTab'
 import { ChatTab } from './components/tabs/ChatTab'
+import { FeedTab } from './components/tabs/FeedTab'
 import { RulesTab } from './components/tabs/RulesTab'
 import { SettingsTab } from './components/tabs/SettingsTab'
 import { useCharlieState } from './hooks/useCharlieState'
@@ -38,10 +38,20 @@ export function App() {
           charlie.activeTab === 'chat' ? 'pb-36' : 'pb-28'
         }`}
       >
+        {charlie.activeTab === 'feed' && (
+          <FeedTab
+            filter={charlie.feedFilter}
+            needsYou={charlie.needsYou}
+            entries={charlie.feedEntries}
+            onChangeFilter={charlie.setFeedFilter}
+            onResolveNeed={charlie.resolveNeed}
+            onSaveSuggestedRule={charlie.saveFeedSuggestedRule}
+          />
+        )}
+
         {charlie.activeTab === 'chat' && (
           <ChatTab
             messages={charlie.messages}
-            openNeedsCount={charlie.needsYou.length}
             onResolveNeed={charlie.resolveNeed}
             onUpdateProposedRuleSummary={charlie.updateProposedRuleSummary}
             onSaveRule={charlie.saveProposedRule}
@@ -66,17 +76,6 @@ export function App() {
             onUpdateDigestTime={charlie.updateRuleDigestTime}
             onThresholdCommit={charlie.notifyThresholdSaved}
             onDeleteRule={charlie.deleteRule}
-          />
-        )}
-
-        {charlie.activeTab === 'activity' && (
-          <ActivityTab
-            filter={charlie.activityFilter}
-            needsYou={charlie.needsYou}
-            completed={charlie.completed}
-            onChangeFilter={charlie.setActivityFilter}
-            onResolveNeed={charlie.resolveNeed}
-            onSaveSuggestedRule={charlie.saveCompletedSuggestedRule}
           />
         )}
 

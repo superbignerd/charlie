@@ -1,5 +1,7 @@
-export type TabId = 'chat' | 'rules' | 'activity' | 'settings'
-export type ActivityFilter = 'all' | 'needs'
+export type TabId = 'feed' | 'chat' | 'rules' | 'settings'
+export type FeedFilter = 'all' | 'needs'
+export type FeedActor = 'Mom' | 'Dad' | 'Mom & Dad' | 'Charlie'
+export type FeedDayGroup = 'Today' | 'Yesterday' | 'Sunday'
 
 export interface TextMessage {
   id: string
@@ -49,20 +51,28 @@ export interface NeedAction {
 
 export interface NeedItem {
   id: string
+  actor: FeedActor
+  source: string
   title: string
   chip: string
   time: string
   body: string
+  parentQuote?: string
   actions: NeedAction[]
 }
 
-export interface CompletedItem {
+export interface FeedEntry {
   id: string
+  dayGroup: FeedDayGroup
+  actor: FeedActor
+  source: string
   chip: string
   title: string
   meta: string
   time: string
-  kind?: 'receipt' | 'wellness-digest'
+  kind?: 'update' | 'wellness-digest' | 'photo-digest'
+  parentQuote?: string
+  photos?: string[]
   callStarter?: string
   suggestedRule?: ProposedRulePayload
   suggestedRuleSaved?: boolean
@@ -87,7 +97,6 @@ export interface RuleItem {
   summary: string
   chips: string[]
   active: boolean
-  // Per-rule inline guardrail controls
   alertThreshold?: number
   warnParent?: boolean
   copayCap?: number

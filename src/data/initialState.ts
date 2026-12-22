@@ -1,8 +1,8 @@
 import type {
   ChatMessage,
-  CompletedItem,
   ConnectedAccount,
   FamilyMember,
+  FeedEntry,
   GroupFactCheckMode,
   NeedItem,
   ProposedRulePayload,
@@ -65,37 +65,43 @@ export const INITIAL_MESSAGES: ChatMessage[] = [
 export const INITIAL_NEEDS_YOU: NeedItem[] = [
   {
     id: 'scam-charge',
-    title: 'Unfamiliar $180 charge · Dad replied No',
-    chip: 'SCAM SHIELD',
-    time: '09:38',
-    body: 'Card alert from "TechSupport LLC" ($180). Charlie checked with Dad in WeChat—he confirmed it wasn’t him. Card is paused.',
+    actor: 'Dad',
+    source: 'Card Alert · WeChat',
+    title: 'Unfamiliar $180 charge',
+    chip: 'Scam Shield',
+    time: '9:38 AM',
+    body: 'Card alert from "TechSupport LLC" ($180). Charlie paused the card after checking in.',
+    parentQuote: 'Dad replied: "No, not me"',
     actions: [
       {
         label: 'Lock Card & Call Dad',
         primary: true,
         result: 'Locked card & queued call to Dad',
-        chip: 'PROTECTED',
+        chip: 'Protected',
       },
       {
         label: 'Mark Resolved',
         primary: false,
         result: 'Dismissed $180 card alert',
-        chip: 'RESOLVED',
+        chip: 'Resolved',
       },
     ],
   },
   {
     id: 'cvs-copay',
-    title: "Mom's CVS refill rose $10 → $18",
-    chip: 'PHARMACY · COPAY',
-    time: '09:18',
-    body: 'Translated auto-forwarded CVS email for Mom in WeChat. She replied Yes for Thursday delivery, but copay increased.',
+    actor: 'Mom',
+    source: 'CVS Email · WeChat',
+    title: 'CVS refill copay rose $10 → $18',
+    chip: 'Pharmacy',
+    time: '9:18 AM',
+    body: 'Translated the CVS notice in Chinese. Above your usual copay—waiting on your OK.',
+    parentQuote: 'Mom replied: "Yes, Thursday delivery"',
     actions: [
       {
         label: 'Approve $18',
         primary: true,
         result: 'Approved $18 CVS delivery · Arriving Thu',
-        chip: 'REFILL',
+        chip: 'Refill',
         suggestRule: {
           title: 'Auto-approve CVS up to $25',
           summary:
@@ -107,103 +113,133 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
         label: 'Check Insurance',
         primary: false,
         result: 'Flagged CVS copay change to review',
-        chip: 'REVIEWING',
+        chip: 'Reviewing',
       },
       {
         label: 'Skip',
         primary: false,
         result: 'Skipped CVS refill confirmation',
-        chip: 'SKIPPED',
+        chip: 'Skipped',
       },
     ],
   },
   {
     id: 'dr-lin-fee',
-    title: 'Dr. Lin · Cancellation fee',
-    chip: 'FEE GATE',
-    time: '09:26',
-    body: "Dr. Lin says there's a $50 cancellation fee for Wed 10:30 AM.",
+    actor: 'Dad',
+    source: 'Dr. Lin Clinic',
+    title: 'Dr. Lin · $50 cancellation fee',
+    chip: 'Fee Gate',
+    time: '9:26 AM',
+    body: 'Clinic requires a $50 cancellation fee agreement for Wed Dec 30 at 10:30 AM.',
     actions: [
       {
         label: 'Approve',
         primary: true,
         result: 'Approved $50 fee · Dr. Lin Dec 30',
-        chip: 'CONFIRMED',
+        chip: 'Confirmed',
       },
       {
         label: 'Ask Me to Call',
         primary: false,
         result: 'Queued manual call to Dr. Lin',
-        chip: 'CALLING',
+        chip: 'Calling',
       },
       {
         label: 'Skip',
         primary: false,
         result: 'Skipped Dr. Lin booking',
-        chip: 'SKIPPED',
+        chip: 'Skipped',
       },
     ],
   },
   {
     id: 'dad-unacked',
-    title: "Dad hasn't acked T-1 reminder",
-    chip: 'NO ACK · 6H',
-    time: '03:40',
-    body: 'Yesterday’s WeChat reminder for Wed 10:30 AM went unanswered past 6 hours.',
+    actor: 'Dad',
+    source: 'WeChat Reminder',
+    title: 'No reply on T-1 reminder (6h)',
+    chip: 'Backup',
+    time: '3:40 AM',
+    body: 'Yesterday’s WeChat reminder for Wed 10:30 AM hasn’t been acknowledged yet.',
     actions: [
       {
         label: 'Call Dad',
         primary: true,
         result: 'Queued call to Dad',
-        chip: 'CALLING',
+        chip: 'Calling',
       },
       {
         label: 'Hand Off to May',
         primary: false,
         result: 'Handed off to May · Waiting on reply',
-        chip: 'HANDOFF',
+        chip: 'Handoff',
       },
       {
         label: 'Dismiss',
         primary: false,
         result: 'Dismissed T-1 reminder alert',
-        chip: 'DISMISSED',
+        chip: 'Dismissed',
       },
     ],
   },
 ]
 
-export const INITIAL_COMPLETED: CompletedItem[] = [
+export const INITIAL_FEED_ENTRIES: FeedEntry[] = [
   {
-    id: 'c-wellness',
+    id: 'f-lin-slot',
+    dayGroup: 'Today',
+    actor: 'Dad',
+    source: 'Calendar · WeChat',
+    chip: 'Scheduled',
+    title: 'Dad picked Wed Dec 30 at 10:30 AM',
+    meta: 'Sent 2 open slots from family calendar · Dr. Lin follow-up',
+    parentQuote: 'Dad replied: "Wednesday morning works"',
+    time: '9:14 AM',
+  },
+  {
+    id: 'f-digest',
+    dayGroup: 'Yesterday',
+    kind: 'photo-digest',
+    actor: 'Mom',
+    source: 'Shared Album · WeChat',
+    chip: 'Photo Digest',
+    title: 'Sent 3 grandkids photos to Parents WeChat',
+    meta: 'Daily 5:00 PM digest · Skipped 2 school flyers',
+    photos: ['/photos/soccer.jpg', '/photos/baking.jpg', '/photos/bike.jpg'],
+    parentQuote: 'Mom reacted ❤️ · "Look how big he got!"',
+    time: '5:00 PM',
+  },
+  {
+    id: 'f-group',
+    dayGroup: 'Yesterday',
+    actor: 'Mom',
+    source: 'Mahjong Group Chat',
+    chip: 'Fact-Check',
+    title: 'Clarified viral bitter melon rumor',
+    meta: 'Replied gently in Chinese · No group transcripts stored',
+    time: '8:14 PM',
+  },
+  {
+    id: 'f-scam',
+    dayGroup: 'Yesterday',
+    actor: 'Mom',
+    source: 'Email Filter · WeChat',
+    chip: 'Scam Blocked',
+    title: 'Warned Mom on fake USPS customs email',
+    meta: 'Caught via auto-forward filter · Mom didn’t click',
+    time: '4:05 PM',
+  },
+  {
+    id: 'f-wellness',
+    dayGroup: 'Sunday',
     kind: 'wellness-digest',
-    chip: 'WELLNESS DIGEST',
+    actor: 'Mom & Dad',
+    source: 'Weekly Wellness Pulse',
+    chip: 'Weekly Digest',
     title: 'Mom & Dad were upbeat and active this week',
     meta: '4 photo digests · 1 scam link blocked · 100% med check-ins',
     callStarter:
       'Call idea: Ask Mom about the scallion pancake recipe she tried Thursday.',
-    time: 'SUN 18:00',
-  },
-  {
-    id: 'c-group',
-    chip: 'FACT-CHECK',
-    title: 'Clarified bitter melon rumor · Mahjong Chat',
-    meta: 'Replied gently in Chinese · No transcripts stored',
-    time: 'YEST 20:14',
-  },
-  {
-    id: 'c-digest',
-    chip: 'DIGEST',
-    title: 'Sent 4 grandkids photos · 5:00 PM',
-    meta: 'Mom reacted ❤️ · Parents WeChat',
-    time: 'YEST 17:00',
-  },
-  {
-    id: 'c-scam',
-    chip: 'SCAM BLOCKED',
-    title: 'Warned Mom on fake USPS link',
-    meta: 'Caught via email filter · Mom didn’t click',
-    time: 'YEST 16:05',
+    time: '6:00 PM',
   },
 ]
 
@@ -320,7 +356,11 @@ export const FAMILY_CIRCLE: FamilyMember[] = [
 export function buildRuleProposal(input: string): ProposedRulePayload {
   const lower = input.toLowerCase()
 
-  if (lower.includes('cvs') || lower.includes('refill') || lower.includes('pharmacy')) {
+  if (
+    lower.includes('cvs') ||
+    lower.includes('refill') ||
+    lower.includes('pharmacy')
+  ) {
     return {
       title: "Mom's Pharmacy Refills",
       summary: input,
@@ -328,7 +368,11 @@ export function buildRuleProposal(input: string): ProposedRulePayload {
     }
   }
 
-  if (lower.includes('quiet') || lower.includes('wellness') || lower.includes('digest')) {
+  if (
+    lower.includes('quiet') ||
+    lower.includes('wellness') ||
+    lower.includes('digest')
+  ) {
     return {
       title: 'Wellness Drift Check-In',
       summary: input,
@@ -336,7 +380,11 @@ export function buildRuleProposal(input: string): ProposedRulePayload {
     }
   }
 
-  if (lower.includes('may') || lower.includes('ride') || lower.includes('backup')) {
+  if (
+    lower.includes('may') ||
+    lower.includes('ride') ||
+    lower.includes('backup')
+  ) {
     return {
       title: 'Ride & Sibling Backup',
       summary: input,
@@ -344,7 +392,11 @@ export function buildRuleProposal(input: string): ProposedRulePayload {
     }
   }
 
-  if (lower.includes('scam') || lower.includes('charge') || lower.includes('bank')) {
+  if (
+    lower.includes('scam') ||
+    lower.includes('charge') ||
+    lower.includes('bank')
+  ) {
     return {
       title: 'Scam & Spend Guardrail',
       summary: input,

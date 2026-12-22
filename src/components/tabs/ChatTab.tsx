@@ -2,7 +2,6 @@ import type { ChatMessage } from '../../types/charlie'
 
 interface ChatTabProps {
   messages: ChatMessage[]
-  openNeedsCount: number
   onResolveNeed: (
     needId: string,
     resultText: string,
@@ -15,33 +14,15 @@ interface ChatTabProps {
 
 export function ChatTab({
   messages,
-  openNeedsCount,
   onResolveNeed,
   onUpdateProposedRuleSummary,
   onSaveRule,
 }: ChatTabProps) {
   return (
     <div className="space-y-3">
-      {/* Daily Brief */}
-      <article className="surface-card rounded-2xl p-3.5 anim-enter">
-        <div className="flex items-center justify-between mb-1">
-          <span className="type-eyebrow accent-text">Daily Brief</span>
-          <span className="type-meta text-slate-400">Tue Dec 22</span>
-        </div>
-        <p className="type-body text-slate-600 dark:text-slate-300">
-          {openNeedsCount > 0 ? (
-            <>
-              <span className="font-semibold status-gate-text">
-                {openNeedsCount} item{openNeedsCount > 1 ? 's' : ''}
-              </span>{' '}
-              waiting on you. Everything else for Mom &amp; Dad is running on
-              schedule.
-            </>
-          ) : (
-            'All clear. Mom & Dad’s schedule, photo digest, and refills are on track.'
-          )}
-        </p>
-      </article>
+      <div className="px-0.5 pb-1">
+        <h1 className="type-title text-slate-900 dark:text-white">Charlie</h1>
+      </div>
 
       {/* Message Thread */}
       {messages.map((message) => {
@@ -95,7 +76,7 @@ export function ChatTab({
                       onResolveNeed(
                         message.linkedNeedId,
                         'Approved $50 fee · Dr. Lin Dec 30',
-                        'CONFIRMED',
+                        'Confirmed',
                       )
                     }
                     className="btn-tap accent-solid type-control font-semibold px-3 py-1.5 rounded-lg cursor-pointer"
@@ -108,7 +89,7 @@ export function ChatTab({
                       onResolveNeed(
                         message.linkedNeedId,
                         'Queued manual call to Dr. Lin',
-                        'CALLING',
+                        'Calling',
                       )
                     }
                     className="btn-tap surface-card text-slate-700 dark:text-slate-200 type-control font-medium px-3 py-1.5 rounded-lg cursor-pointer"
@@ -121,7 +102,7 @@ export function ChatTab({
                       onResolveNeed(
                         message.linkedNeedId,
                         'Skipped Dr. Lin booking',
-                        'SKIPPED',
+                        'Skipped',
                       )
                     }
                     className="btn-tap surface-card text-slate-600 dark:text-slate-300 type-control font-medium px-3 py-1.5 rounded-lg cursor-pointer"

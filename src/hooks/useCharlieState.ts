@@ -2,16 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   buildRuleProposal,
   INITIAL_ACCOUNTS,
-  INITIAL_COMPLETED,
+  INITIAL_FEED_ENTRIES,
   INITIAL_MESSAGES,
   INITIAL_NEEDS_YOU,
   INITIAL_RULES,
 } from '../data/initialState'
 import type {
-  ActivityFilter,
   ChatMessage,
-  CompletedItem,
   ConnectedAccount,
+  FeedEntry,
+  FeedFilter,
   FulfillmentMode,
   GroupFactCheckMode,
   NeedItem,
@@ -21,14 +21,15 @@ import type {
 } from '../types/charlie'
 
 export function useCharlieState() {
-  const [activeTab, setActiveTab] = useState<TabId>('chat')
-  const [activityFilter, setActivityFilter] = useState<ActivityFilter>('all')
+  const [activeTab, setActiveTab] = useState<TabId>('feed')
+  const [feedFilter, setFeedFilter] = useState<FeedFilter>('all')
   const [expandedRuleId, setExpandedRuleId] = useState<string | null>(null)
   const [darkMode, setDarkMode] = useState(true)
 
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES)
   const [needsYou, setNeedsYou] = useState<NeedItem[]>(INITIAL_NEEDS_YOU)
-  const [completed, setCompleted] = useState<CompletedItem[]>(INITIAL_COMPLETED)
+  const [feedEntries, setFeedEntries] =
+    useState<FeedEntry[]>(INITIAL_FEED_ENTRIES)
   const [rules, setRules] = useState<RuleItem[]>(INITIAL_RULES)
   const [accounts, setAccounts] = useState<ConnectedAccount[]>(INITIAL_ACCOUNTS)
 
@@ -63,10 +64,11 @@ export function useCharlieState() {
     (
       needId: string,
       resultText: string,
-      chip = 'DONE',
+      chip = 'Done',
       reconnectGoogle = false,
       suggestRule?: ProposedRulePayload,
     ) => {
+      const existingNeed = needsYou.find((n) => n.id === needId)
       setNeedsYou((prev) => prev.filter((n) => n.id !== needId))
 
       if (reconnectGoogle) {
@@ -87,13 +89,16 @@ export function useCharlieState() {
         ),
       )
 
-      setCompleted((prev) => [
+      setFeedEntries((prev) => [
         {
-          id: `c-${Date.now()}`,
+          id: `f-${Date.now()}`,
+          dayGroup: 'Today',
+          actor: existingNeed?.actor ?? 'Charlie',
+          source: existingNeed?.source ?? 'Control Room',
           chip,
           title: resultText,
           meta: 'Resolved via Charlie',
-          time: 'JUST NOW',
+          time: 'Just now',
           suggestedRule: suggestRule,
           suggestedRuleSaved: false,
         },
@@ -102,17 +107,17 @@ export function useCharlieState() {
 
       showToast(resultText)
     },
-    [showToast],
+    [needsYou, showToast],
   )
 
-  const saveCompletedSuggestedRule = useCallback(
-    (completedId: string) => {
-      const target = completed.find((c) => c.id === completedId)
+  const saveFeedSuggestedRule = useCallback(
+    (entryId: string) => {
+      const target = feedEntries.find((e) => e.id === entryId)
       if (!target?.suggestedRule || target.suggestedRuleSaved) return
 
-      setCompleted((prev) =>
-        prev.map((c) =>
-          c.id === completedId ? { ...c, suggestedRuleSaved: true } : c,
+      setFeedEntries((prev) =>
+        prev.map((e) =>
+          e.id === entryId ? { ...e, suggestedRuleSaved: true } : e,
         ),
       )
 
@@ -130,7 +135,7 @@ export function useCharlieState() {
 
       showToast(`Saved "${target.suggestedRule.title}"`)
     },
-    [completed, showToast],
+    [feedEntries, showToast],
   )
 
   const sendUserMessage = useCallback((rawText: string) => {
@@ -446,13 +451,16 @@ export function useCharlieState() {
 
         if (nextConnected) {
           setNeedsYou((prev) => prev.filter((n) => n.id !== 'gcal-reconnect'))
-          setCompleted((prev) => [
+          setFeedEntries((prev) => [
             {
-              id: `c-${Date.now()}`,
-              chip: 'SYNCED',
+              id: `f-${Date.now()}`,
+              dayGroup: 'Today',
+              actor: 'Charlie',
+              source: 'Settings',
+              chip: 'Synced',
               title: 'Reconnected Google Calendar',
-              meta: 'Updated via Settings',
-              time: 'JUST NOW',
+              meta: 'Conflict checks and morning reminders resumed',
+              time: 'Just now',
             },
             ...prev,
           ])
@@ -463,16 +471,18 @@ export function useCharlieState() {
             return [
               {
                 id: 'gcal-reconnect',
+                actor: 'Charlie',
+                source: 'Google Calendar',
                 title: 'Google Calendar token expired',
-                chip: 'OAUTH',
-                time: 'NOW',
+                chip: 'OAuth',
+                time: 'Now',
                 body: 'Refresh grant expired. Conflict checks and morning reminders are paused.',
                 actions: [
                   {
                     label: 'Reconnect',
                     primary: true,
                     result: 'Reconnected Google Calendar',
-                    chip: 'SYNCED',
+                    chip: 'Synced',
                     reconnectGoogle: true,
                   },
                 ],
@@ -506,21 +516,21 @@ export function useCharlieState() {
   return {
     activeTab,
     setActiveTab,
-    activityFilter,
-    setActivityFilter,
+    feedFilter,
+    setFeedFilter,
     expandedRuleId,
     darkMode,
     setDarkMode,
     messages,
     needsYou,
-    completed,
+    feedEntries,
     rules,
     accounts,
     hasDisconnectedAccount,
     toastMessage,
     toastVisible,
     resolveNeed,
-    saveCompletedSuggestedRule,
+    saveFeedSuggestedRule,
     sendUserMessage,
     updateProposedRuleSummary,
     saveProposedRule,
