@@ -21,7 +21,6 @@ export function useCharlieState() {
   const [activeTab, setActiveTab] = useState<TabId>('chat')
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>('all')
   const [expandedRuleId, setExpandedRuleId] = useState<string | null>(null)
-  const [settingsOpen, setSettingsOpen] = useState(false)
   const [darkMode, setDarkMode] = useState(true)
 
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES)
@@ -323,9 +322,8 @@ export function useCharlieState() {
     activityFilter,
     setActivityFilter,
     expandedRuleId,
-    settingsOpen,
-    setSettingsOpen,
     darkMode,
+    setDarkMode,
     toggleTheme,
     messages,
     needsYou,

@@ -1,12 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { AccountSheet } from './components/AccountSheet'
 import { BottomNav } from './components/BottomNav'
 import { ChatComposer } from './components/ChatComposer'
-import { Header } from './components/Header'
 import { PhoneFrame } from './components/PhoneFrame'
 import { Toast } from './components/Toast'
 import { ActivityTab } from './components/tabs/ActivityTab'
 import { ChatTab } from './components/tabs/ChatTab'
+import { MenuTab } from './components/tabs/MenuTab'
 import { RulesTab } from './components/tabs/RulesTab'
 import { useCharlieState } from './hooks/useCharlieState'
 
@@ -16,9 +15,9 @@ export function App() {
   const chatInputRef = useRef<HTMLInputElement | null>(null)
 
   useEffect(() => {
-    if (charlie.activeTab === 'chat' && screenRef.current) {
-      screenRef.current.scrollTop = screenRef.current.scrollHeight
-    }
+    if (!screenRef.current) return
+    screenRef.current.scrollTop =
+      charlie.activeTab === 'chat' ? screenRef.current.scrollHeight : 0
   }, [charlie.activeTab, charlie.messages.length])
 
   const handleNewRule = () => {
@@ -30,19 +29,13 @@ export function App() {
 
   return (
     <PhoneFrame>
-      <Header
-        hasDisconnectedAccount={charlie.hasDisconnectedAccount}
-        onToggleTheme={charlie.toggleTheme}
-        onOpenSettings={() => charlie.setSettingsOpen(true)}
-      />
-
       <Toast message={charlie.toastMessage} visible={charlie.toastVisible} />
 
       <main
         ref={screenRef}
         id="screen-container"
-        className={`relative z-10 flex-1 overflow-y-auto no-scrollbar px-3.5 pt-1 ${
-          charlie.activeTab === 'chat' ? 'pb-44' : 'pb-24'
+        className={`relative z-10 flex-1 overflow-y-auto no-scrollbar px-3.5 pt-2 ${
+          charlie.activeTab === 'chat' ? 'pb-48' : 'pb-28'
         }`}
       >
         {charlie.activeTab === 'chat' && (
@@ -51,16 +44,6 @@ export function App() {
             openNeedsCount={charlie.needsYou.length}
             onResolveNeed={charlie.resolveNeed}
             onSaveRule={charlie.saveProposedRule}
-          />
-        )}
-
-        {charlie.activeTab === 'activity' && (
-          <ActivityTab
-            filter={charlie.activityFilter}
-            needsYou={charlie.needsYou}
-            completed={charlie.completed}
-            onChangeFilter={charlie.setActivityFilter}
-            onResolveNeed={charlie.resolveNeed}
           />
         )}
 
@@ -78,6 +61,25 @@ export function App() {
             onDeleteRule={charlie.deleteRule}
           />
         )}
+
+        {charlie.activeTab === 'activity' && (
+          <ActivityTab
+            filter={charlie.activityFilter}
+            needsYou={charlie.needsYou}
+            completed={charlie.completed}
+            onChangeFilter={charlie.setActivityFilter}
+            onResolveNeed={charlie.resolveNeed}
+          />
+        )}
+
+        {charlie.activeTab === 'menu' && (
+          <MenuTab
+            darkMode={charlie.darkMode}
+            accounts={charlie.accounts}
+            onSetDarkMode={charlie.setDarkMode}
+            onToggleAccount={charlie.toggleAccount}
+          />
+        )}
       </main>
 
       {/* Floating Bottom Chrome */}
@@ -92,16 +94,10 @@ export function App() {
         <BottomNav
           activeTab={charlie.activeTab}
           openNeedsCount={charlie.needsYou.length}
+          hasDisconnectedAccount={charlie.hasDisconnectedAccount}
           onSelectTab={charlie.setActiveTab}
         />
       </div>
-
-      <AccountSheet
-        open={charlie.settingsOpen}
-        accounts={charlie.accounts}
-        onClose={() => charlie.setSettingsOpen(false)}
-        onToggleAccount={charlie.toggleAccount}
-      />
     </PhoneFrame>
   )
 }

@@ -48,14 +48,10 @@ export function ActivityTab({
   }
 
   return (
-    <div className="anim-enter">
-      {/* Header + Filter Pills */}
-      <div className="mb-3.5 flex items-center justify-between gap-2">
-        <div>
-          <h2 className="type-title text-slate-900 dark:text-white">
-            Activity
-          </h2>
-        </div>
+    <div className="anim-enter space-y-4">
+      {/* Compact single-row header */}
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <h1 className="type-title text-slate-900 dark:text-white">Activity</h1>
         <div className="liquid-glass rounded-full p-0.5 flex items-center gap-0.5">
           {filters.map((f) => {
             const active = filter === f.id
@@ -77,8 +73,8 @@ export function ActivityTab({
 
       {/* Pinned Needs You or Inbox Zero */}
       {openCount > 0 ? (
-        <section className="mb-4">
-          <div className="flex items-center gap-1.5 mb-2 px-0.5">
+        <section className="space-y-2">
+          <div className="flex items-center gap-1.5 px-0.5">
             <span className="w-1.5 h-1.5 rounded-full status-gate-bg" />
             <span className="type-eyebrow status-gate-text">
               Needs You · {openCount}
@@ -89,7 +85,7 @@ export function ActivityTab({
             <article
               key={item.id}
               id={`need-${item.id}`}
-              className={`needs-card rounded-2xl p-3.5 mb-2 ${
+              className={`needs-card rounded-2xl p-3.5 ${
                 resolvingIds[item.id] ? 'resolving-card' : ''
               }`}
             >
@@ -97,9 +93,7 @@ export function ActivityTab({
                 <span className="type-eyebrow status-gate-text">
                   {item.chip}
                 </span>
-                <span className="type-meta text-slate-400">
-                  {item.time}
-                </span>
+                <span className="type-meta text-slate-400">{item.time}</span>
               </div>
               <h3 className="type-heading text-slate-900 dark:text-white mb-1">
                 {item.title}
@@ -127,7 +121,7 @@ export function ActivityTab({
           ))}
         </section>
       ) : (
-        <div className="anim-enter mb-4 surface-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2">
+        <div className="anim-enter surface-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
           <span className="type-control font-medium status-ok-text">
             Inbox zero · All caught up
@@ -137,21 +131,15 @@ export function ActivityTab({
 
       {/* Settled Feed */}
       {filter === 'all' && (
-        <section>
-          <div className="px-0.5 mb-2">
-            <span className="type-eyebrow text-slate-500 dark:text-slate-400">
-              Settled
-            </span>
-          </div>
+        <section className="space-y-2">
+          <p className="type-eyebrow text-slate-500 dark:text-slate-400 px-0.5">
+            Settled
+          </p>
           {completed.map((item) => (
-            <div key={item.id} className="surface-card rounded-2xl p-3.5 mb-2">
+            <article key={item.id} className="surface-card rounded-2xl p-3.5">
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="type-eyebrow status-ok-text">
-                  {item.chip}
-                </span>
-                <span className="type-meta text-slate-400">
-                  {item.time}
-                </span>
+                <span className="type-eyebrow status-ok-text">{item.chip}</span>
+                <span className="type-meta text-slate-400">{item.time}</span>
               </div>
               <p className="type-heading text-slate-900 dark:text-white">
                 {item.title}
@@ -159,7 +147,7 @@ export function ActivityTab({
               <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
                 {item.meta}
               </p>
-            </div>
+            </article>
           ))}
         </section>
       )}

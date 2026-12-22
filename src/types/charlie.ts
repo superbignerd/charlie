@@ -1,4 +1,4 @@
-export type TabId = 'chat' | 'activity' | 'rules'
+export type TabId = 'chat' | 'rules' | 'activity' | 'menu'
 export type ActivityFilter = 'all' | 'needs'
 
 export interface TextMessage {

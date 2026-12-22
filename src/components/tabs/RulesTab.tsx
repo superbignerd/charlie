@@ -27,17 +27,9 @@ export function RulesTab({
   onDeleteRule,
 }: RulesTabProps) {
   return (
-    <div className="anim-enter">
-      {/* Header */}
-      <div className="mb-3.5 flex items-center justify-between gap-2">
-        <div>
-          <h2 className="type-title text-slate-900 dark:text-white">
-            Rules
-          </h2>
-          <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
-            Tap a rule to edit cap or timing
-          </p>
-        </div>
+    <div className="anim-enter space-y-2.5">
+      <div className="flex items-center justify-between gap-2 px-0.5 pb-1">
+        <h1 className="type-title text-slate-900 dark:text-white">Rules</h1>
         <button
           id="new-rule-btn"
           type="button"
@@ -48,12 +40,11 @@ export function RulesTab({
         </button>
       </div>
 
-      {/* Rule Cards */}
       {rules.map((rule) => {
         const isOpen = expandedRuleId === rule.id
 
         return (
-          <article key={rule.id} className="surface-card rounded-2xl p-3.5 mb-2">
+          <article key={rule.id} className="surface-card rounded-2xl p-3.5">
             <div className="flex items-start justify-between gap-3">
               <button
                 type="button"
@@ -66,9 +57,9 @@ export function RulesTab({
                 <p className="type-body text-slate-600 dark:text-slate-300 mt-1">
                   {rule.summary}
                 </p>
-                <div className="mt-2 inline-flex items-center type-eyebrow text-slate-500 dark:text-slate-400 bg-slate-500/10 px-2 py-0.5 rounded-md">
+                <span className="mt-2 inline-flex items-center type-eyebrow text-slate-500 dark:text-slate-400 bg-slate-500/10 px-2 py-0.5 rounded-md">
                   {rule.meta}
-                </div>
+                </span>
               </button>
 
               <button
