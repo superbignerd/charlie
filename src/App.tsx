@@ -17,13 +17,17 @@ export function App() {
   const [navDimmed, setNavDimmed] = useState(false)
 
   useEffect(() => {
-    setNavDimmed(false)
     if (!screenRef.current) return
     const nextScrollTop =
       charlie.activeTab === 'chat' ? screenRef.current.scrollHeight : 0
     screenRef.current.scrollTop = nextScrollTop
     lastScrollTopRef.current = nextScrollTop
   }, [charlie.activeTab, charlie.messages.length])
+
+  const handleSelectTab = (tab: typeof charlie.activeTab) => {
+    setNavDimmed(false)
+    charlie.setActiveTab(tab)
+  }
 
   const handleScroll = () => {
     const el = screenRef.current
@@ -49,6 +53,7 @@ export function App() {
   }
 
   const handleNewCare = () => {
+    setNavDimmed(false)
     charlie.setActiveTab('chat')
     window.requestAnimationFrame(() => {
       chatInputRef.current?.focus()
@@ -141,8 +146,8 @@ export function App() {
           activeTab={charlie.activeTab}
           openNeedsCount={charlie.needsYou.length}
           hasDisconnectedAccount={charlie.hasDisconnectedAccount}
-          dimmed={navDimmed}
-          onSelectTab={charlie.setActiveTab}
+          dimmed={charlie.activeTab !== 'chat' && navDimmed}
+          onSelectTab={handleSelectTab}
           onWake={() => setNavDimmed(false)}
         />
       </div>
