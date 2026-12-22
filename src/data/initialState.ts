@@ -67,32 +67,6 @@ export const INITIAL_MESSAGES: ChatMessage[] = [
 
 export const INITIAL_NEEDS_YOU: NeedItem[] = [
   {
-    id: 'scam-charge',
-    dayGroup: 'Today',
-    sortOrder: 938,
-    actor: 'Dad',
-    source: 'Card Alert · WeChat',
-    title: 'Unfamiliar $180 charge',
-    chip: 'Scam Shield',
-    time: '9:38 AM',
-    body: 'Card alert from "TechSupport LLC" ($180). Charlie paused the card after checking in.',
-    parentQuote: 'Dad replied: "No, not me"',
-    actions: [
-      {
-        label: 'Lock Card & Call Dad',
-        primary: true,
-        result: 'Locked card & queued call to Dad',
-        chip: 'Protected',
-      },
-      {
-        label: 'Mark Resolved',
-        primary: false,
-        result: 'Dismissed $180 card alert',
-        chip: 'Resolved',
-      },
-    ],
-  },
-  {
     id: 'dr-lin-fee',
     dayGroup: 'Today',
     sortOrder: 926,
@@ -125,13 +99,13 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
   },
   {
     id: 'cvs-copay',
-    dayGroup: 'Today',
-    sortOrder: 918,
+    dayGroup: 'Yesterday',
+    sortOrder: 1818,
     actor: 'Mom',
     source: 'CVS Email · WeChat',
     title: 'CVS refill copay rose $10 → $18',
     chip: 'Pharmacy',
-    time: '9:18 AM',
+    time: '6:18 PM',
     body: 'Translated the CVS notice in Chinese. Above your usual copay—waiting on your OK.',
     parentQuote: 'Mom replied: "Yes, Thursday delivery"',
     actions: [
@@ -163,14 +137,14 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
   },
   {
     id: 'dad-unacked',
-    dayGroup: 'Today',
-    sortOrder: 340,
+    dayGroup: 'Yesterday',
+    sortOrder: 1440,
     actor: 'Dad',
     source: 'WeChat Reminder',
     title: 'No reply on T-1 reminder (6h)',
     chip: 'Backup',
-    time: '3:40 AM',
-    body: 'Yesterday’s WeChat reminder for Wed 10:30 AM hasn’t been acknowledged yet.',
+    time: '2:40 PM',
+    body: 'WeChat reminder for Wed 10:30 AM went unanswered past 6 hours.',
     actions: [
       {
         label: 'Call Dad',
@@ -189,6 +163,32 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
         primary: false,
         result: 'Dismissed T-1 reminder alert',
         chip: 'Dismissed',
+      },
+    ],
+  },
+  {
+    id: 'scam-charge',
+    dayGroup: 'Sunday',
+    sortOrder: 1415,
+    actor: 'Dad',
+    source: 'Card Alert · WeChat',
+    title: 'Unfamiliar $180 charge',
+    chip: 'Scam Shield',
+    time: '2:15 PM',
+    body: 'Card alert from "TechSupport LLC" ($180). Charlie paused the card after checking in.',
+    parentQuote: 'Dad replied: "No, not me"',
+    actions: [
+      {
+        label: 'Lock Card & Call Dad',
+        primary: true,
+        result: 'Locked card & queued call to Dad',
+        chip: 'Protected',
+      },
+      {
+        label: 'Mark Resolved',
+        primary: false,
+        result: 'Dismissed $180 card alert',
+        chip: 'Resolved',
       },
     ],
   },
