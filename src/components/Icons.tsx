@@ -176,6 +176,23 @@ export function ClockIcon({ className = 'w-4 h-4' }: IconProps) {
   )
 }
 
+export function HeartIcon({ className = 'w-4 h-4' }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19.5 12.572 12 20l-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572Z" />
+    </svg>
+  )
+}
+
 export function SlidersIcon({ className = 'w-4 h-4' }: IconProps) {
   return (
     <svg

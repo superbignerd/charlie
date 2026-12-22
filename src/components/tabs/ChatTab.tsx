@@ -8,15 +8,15 @@ interface ChatTabProps {
     chip?: string,
     reconnectGoogle?: boolean,
   ) => void
-  onUpdateProposedRuleSummary: (messageId: string, nextSummary: string) => void
-  onSaveRule: (messageId: string) => void
+  onUpdateProposedCareSummary: (messageId: string, nextSummary: string) => void
+  onSaveCare: (messageId: string) => void
 }
 
 export function ChatTab({
   messages,
   onResolveNeed,
-  onUpdateProposedRuleSummary,
-  onSaveRule,
+  onUpdateProposedCareSummary,
+  onSaveCare,
 }: ChatTabProps) {
   return (
     <div className="space-y-3">
@@ -115,38 +115,38 @@ export function ChatTab({
           )
         }
 
-        if (message.type === 'rule-proposal') {
+        if (message.type === 'care-proposal') {
           return (
             <article
               key={message.id}
               className="surface-card rounded-2xl p-3.5 anim-enter"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="type-eyebrow accent-text">Proposed Rule</span>
+                <span className="type-eyebrow accent-text">Suggested Care</span>
                 <span className="type-meta text-slate-400">{message.time}</span>
               </div>
               <h3 className="type-heading text-slate-900 dark:text-white mb-1.5">
-                {message.rule.title}
+                {message.care.title}
               </h3>
 
               {message.saved ? (
                 <p className="type-body text-slate-600 dark:text-slate-300 mb-3">
-                  {message.rule.summary}
+                  {message.care.summary}
                 </p>
               ) : (
                 <textarea
                   rows={2}
-                  aria-label="Edit rule summary"
-                  value={message.rule.summary}
+                  aria-label="Edit care summary"
+                  value={message.care.summary}
                   onChange={(e) =>
-                    onUpdateProposedRuleSummary(message.id, e.target.value)
+                    onUpdateProposedCareSummary(message.id, e.target.value)
                   }
                   className="w-full resize-none bg-slate-500/8 rounded-xl px-2.5 py-2 type-body text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-1 focus:ring-[#6E85B2] mb-2.5"
                 />
               )}
 
               <div className="flex flex-wrap gap-1.5 mb-3">
-                {message.rule.chips.map((chip) => (
+                {message.care.chips.map((chip) => (
                   <span
                     key={chip}
                     className="inline-flex items-center type-meta font-medium text-slate-600 dark:text-slate-300 bg-slate-500/10 px-2 py-0.5 rounded-md"
@@ -158,17 +158,17 @@ export function ChatTab({
 
               <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.07]">
                 <span className="type-meta text-slate-400">
-                  {message.saved ? 'Active in Rules' : 'Tap text to edit'}
+                  {message.saved ? 'Active in Care' : 'Tap text to edit'}
                 </span>
                 {message.saved ? (
-                  <span className="type-eyebrow status-ok-text">Saved</span>
+                  <span className="type-eyebrow status-ok-text">Added</span>
                 ) : (
                   <button
                     type="button"
-                    onClick={() => onSaveRule(message.id)}
+                    onClick={() => onSaveCare(message.id)}
                     className="btn-tap accent-solid type-control font-semibold px-3 py-1.5 rounded-lg cursor-pointer"
                   >
-                    Save to Rules
+                    Add to Care
                   </button>
                 )}
               </div>

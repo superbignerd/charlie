@@ -3,9 +3,9 @@ import { BottomNav } from './components/BottomNav'
 import { ChatComposer } from './components/ChatComposer'
 import { PhoneFrame } from './components/PhoneFrame'
 import { Toast } from './components/Toast'
+import { CareTab } from './components/tabs/CareTab'
 import { ChatTab } from './components/tabs/ChatTab'
 import { FeedTab } from './components/tabs/FeedTab'
-import { RulesTab } from './components/tabs/RulesTab'
 import { SettingsTab } from './components/tabs/SettingsTab'
 import { useCharlieState } from './hooks/useCharlieState'
 
@@ -20,12 +20,15 @@ export function App() {
       charlie.activeTab === 'chat' ? screenRef.current.scrollHeight : 0
   }, [charlie.activeTab, charlie.messages.length])
 
-  const handleNewRule = () => {
+  const handleNewCare = () => {
     charlie.setActiveTab('chat')
     window.requestAnimationFrame(() => {
       chatInputRef.current?.focus()
     })
   }
+
+  const isFullBleed =
+    charlie.activeTab === 'feed' || charlie.activeTab === 'care'
 
   return (
     <PhoneFrame>
@@ -35,7 +38,7 @@ export function App() {
         ref={screenRef}
         id="screen-container"
         className={`relative z-10 flex-1 overflow-y-auto no-scrollbar pt-2 ${
-          charlie.activeTab === 'feed' ? 'px-0 pb-28' : 'px-3.5'
+          isFullBleed ? 'px-0' : 'px-3.5'
         } ${charlie.activeTab === 'chat' ? 'pb-36' : 'pb-28'}`}
       >
         {charlie.activeTab === 'feed' && (
@@ -45,7 +48,7 @@ export function App() {
             entries={charlie.feedEntries}
             onChangeFilter={charlie.setFeedFilter}
             onResolveNeed={charlie.resolveNeed}
-            onSaveSuggestedRule={charlie.saveFeedSuggestedRule}
+            onSaveSuggestedCare={charlie.saveFeedSuggestedCare}
           />
         )}
 
@@ -53,18 +56,22 @@ export function App() {
           <ChatTab
             messages={charlie.messages}
             onResolveNeed={charlie.resolveNeed}
-            onUpdateProposedRuleSummary={charlie.updateProposedRuleSummary}
-            onSaveRule={charlie.saveProposedRule}
+            onUpdateProposedCareSummary={charlie.updateProposedCareSummary}
+            onSaveCare={charlie.saveProposedCare}
           />
         )}
 
-        {charlie.activeTab === 'rules' && (
-          <RulesTab
-            rules={charlie.rules}
-            expandedRuleId={charlie.expandedRuleId}
-            onNewRule={handleNewRule}
-            onToggleRuleActive={charlie.toggleRuleActive}
-            onToggleRuleExpanded={charlie.toggleRuleExpanded}
+        {charlie.activeTab === 'care' && (
+          <CareTab
+            parents={charlie.parents}
+            parentFilter={charlie.careParentFilter}
+            items={charlie.careItems}
+            expandedCareId={charlie.expandedCareId}
+            onChangeParentFilter={charlie.setCareParentFilter}
+            onNewCare={handleNewCare}
+            onToggleCareActive={charlie.toggleCareActive}
+            onToggleCareExpanded={charlie.toggleCareExpanded}
+            onToggleCareParent={charlie.toggleCareParent}
             onUpdateShieldThreshold={charlie.updateShieldThreshold}
             onToggleShieldWarnParent={charlie.toggleShieldWarnParent}
             onUpdatePharmacyCap={charlie.updatePharmacyCap}
@@ -73,15 +80,16 @@ export function App() {
             onUpdateWellnessSilenceDays={charlie.updateWellnessSilenceDays}
             onUpdateBookingNoAck={charlie.updateBookingNoAck}
             onToggleBookingSiblingBackup={charlie.toggleBookingSiblingBackup}
-            onUpdateDigestTime={charlie.updateRuleDigestTime}
+            onUpdateDigestTime={charlie.updateCareDigestTime}
             onThresholdCommit={charlie.notifyThresholdSaved}
-            onDeleteRule={charlie.deleteRule}
+            onDeleteCareItem={charlie.deleteCareItem}
           />
         )}
 
         {charlie.activeTab === 'settings' && (
           <SettingsTab
             darkMode={charlie.darkMode}
+            parents={charlie.parents}
             accounts={charlie.accounts}
             onSetDarkMode={charlie.setDarkMode}
             onToggleAccount={charlie.toggleAccount}

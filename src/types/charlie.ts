@@ -1,4 +1,4 @@
-export type TabId = 'feed' | 'chat' | 'rules' | 'settings'
+export type TabId = 'feed' | 'chat' | 'care' | 'settings'
 export type FeedFilter = 'all' | 'needs'
 export type FeedActor =
   | 'Mom'
@@ -8,6 +8,15 @@ export type FeedActor =
   | 'Card ••4821'
   | 'Charlie'
 export type FeedDayGroup = 'Today' | 'Yesterday' | 'Sunday'
+
+export type CareCategory = 'safety' | 'health' | 'connection'
+
+export interface ParentProfile {
+  id: string
+  label: string
+  avatar?: string
+  channel: string
+}
 
 export interface TextMessage {
   id: string
@@ -29,22 +38,24 @@ export interface EscalationMessage {
   time: string
 }
 
-export interface ProposedRulePayload {
+export interface ProposedCarePayload {
   title: string
   summary: string
+  category: CareCategory
+  parentIds: string[]
   chips: string[]
 }
 
-export interface RuleProposalMessage {
+export interface CareProposalMessage {
   id: string
   sender: 'charlie'
-  type: 'rule-proposal'
+  type: 'care-proposal'
   saved: boolean
-  rule: ProposedRulePayload
+  care: ProposedCarePayload
   time: string
 }
 
-export type ChatMessage = TextMessage | EscalationMessage | RuleProposalMessage
+export type ChatMessage = TextMessage | EscalationMessage | CareProposalMessage
 
 export interface NeedAction {
   label: string
@@ -52,7 +63,7 @@ export interface NeedAction {
   result: string
   chip: string
   reconnectGoogle?: boolean
-  suggestRule?: ProposedRulePayload
+  suggestCare?: ProposedCarePayload
 }
 
 export interface NeedItem {
@@ -83,11 +94,11 @@ export interface FeedEntry {
   parentQuote?: string
   photos?: string[]
   callStarter?: string
-  suggestedRule?: ProposedRulePayload
-  suggestedRuleSaved?: boolean
+  suggestedCare?: ProposedCarePayload
+  suggestedCareSaved?: boolean
 }
 
-export type RuleType =
+export type CareItemType =
   | 'shield'
   | 'pharmacy'
   | 'group'
@@ -99,9 +110,11 @@ export type RuleType =
 export type GroupFactCheckMode = 'High-risk only' | 'Health + Scams' | 'Muted'
 export type FulfillmentMode = 'Delivery' | 'Pickup'
 
-export interface RuleItem {
+export interface CareItem {
   id: string
-  type: RuleType
+  type: CareItemType
+  category: CareCategory
+  parentIds: string[]
   title: string
   summary: string
   chips: string[]

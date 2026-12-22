@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  buildRuleProposal,
+  buildCareProposal,
   INITIAL_ACCOUNTS,
+  INITIAL_CARE_ITEMS,
   INITIAL_FEED_ENTRIES,
   INITIAL_MESSAGES,
   INITIAL_NEEDS_YOU,
-  INITIAL_RULES,
+  INITIAL_PARENTS,
 } from '../data/initialState'
 import type {
+  CareItem,
   ChatMessage,
   ConnectedAccount,
   FeedEntry,
@@ -15,22 +17,24 @@ import type {
   FulfillmentMode,
   GroupFactCheckMode,
   NeedItem,
-  ProposedRulePayload,
-  RuleItem,
+  ParentProfile,
+  ProposedCarePayload,
   TabId,
 } from '../types/charlie'
 
 export function useCharlieState() {
   const [activeTab, setActiveTab] = useState<TabId>('feed')
   const [feedFilter, setFeedFilter] = useState<FeedFilter>('all')
-  const [expandedRuleId, setExpandedRuleId] = useState<string | null>(null)
+  const [careParentFilter, setCareParentFilter] = useState<string>('all')
+  const [expandedCareId, setExpandedCareId] = useState<string | null>(null)
   const [darkMode, setDarkMode] = useState(true)
 
+  const [parents] = useState<ParentProfile[]>(INITIAL_PARENTS)
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES)
   const [needsYou, setNeedsYou] = useState<NeedItem[]>(INITIAL_NEEDS_YOU)
   const [feedEntries, setFeedEntries] =
     useState<FeedEntry[]>(INITIAL_FEED_ENTRIES)
-  const [rules, setRules] = useState<RuleItem[]>(INITIAL_RULES)
+  const [careItems, setCareItems] = useState<CareItem[]>(INITIAL_CARE_ITEMS)
   const [accounts, setAccounts] = useState<ConnectedAccount[]>(INITIAL_ACCOUNTS)
 
   const [toastMessage, setToastMessage] = useState('Saved')
@@ -66,7 +70,7 @@ export function useCharlieState() {
       resultText: string,
       chip = 'Done',
       reconnectGoogle = false,
-      suggestRule?: ProposedRulePayload,
+      suggestCare?: ProposedCarePayload,
     ) => {
       const existingNeed = needsYou.find((n) => n.id === needId)
       setNeedsYou((prev) => prev.filter((n) => n.id !== needId))
@@ -100,8 +104,8 @@ export function useCharlieState() {
           title: resultText,
           meta: 'Resolved via Charlie',
           time: 'Just now',
-          suggestedRule: suggestRule,
-          suggestedRuleSaved: false,
+          suggestedCare: suggestCare,
+          suggestedCareSaved: false,
         },
         ...prev,
       ])
@@ -111,71 +115,76 @@ export function useCharlieState() {
     [needsYou, showToast],
   )
 
-  const saveFeedSuggestedRule = useCallback(
+  const saveFeedSuggestedCare = useCallback(
     (entryId: string) => {
       const target = feedEntries.find((e) => e.id === entryId)
-      if (!target?.suggestedRule || target.suggestedRuleSaved) return
+      if (!target?.suggestedCare || target.suggestedCareSaved) return
 
       setFeedEntries((prev) =>
         prev.map((e) =>
-          e.id === entryId ? { ...e, suggestedRuleSaved: true } : e,
+          e.id === entryId ? { ...e, suggestedCareSaved: true } : e,
         ),
       )
 
-      setRules((prev) => [
+      setCareItems((prev) => [
         {
-          id: `r-${Date.now()}`,
+          id: `c-${Date.now()}`,
           type: 'custom',
-          title: target.suggestedRule!.title,
-          summary: target.suggestedRule!.summary,
-          chips: target.suggestedRule!.chips,
+          category: target.suggestedCare!.category,
+          parentIds: target.suggestedCare!.parentIds,
+          title: target.suggestedCare!.title,
+          summary: target.suggestedCare!.summary,
+          chips: target.suggestedCare!.chips,
           active: true,
         },
         ...prev,
       ])
 
-      showToast(`Saved "${target.suggestedRule.title}"`)
+      showToast(`Added "${target.suggestedCare.title}" to Care`)
     },
     [feedEntries, showToast],
   )
 
-  const sendUserMessage = useCallback((rawText: string) => {
-    const clean = rawText.trim()
-    if (!clean) return
+  const sendUserMessage = useCallback(
+    (rawText: string) => {
+      const clean = rawText.trim()
+      if (!clean) return
 
-    const now = Date.now()
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `m-${now}`,
-        sender: 'user',
-        text: clean,
-        time: 'NOW',
-      },
-    ])
-
-    window.setTimeout(() => {
-      const rule = buildRuleProposal(clean)
+      const now = Date.now()
       setMessages((prev) => [
         ...prev,
         {
-          id: `m-prop-${Date.now()}`,
-          sender: 'charlie',
-          type: 'rule-proposal',
-          saved: false,
-          rule,
+          id: `m-${now}`,
+          sender: 'user',
+          text: clean,
           time: 'NOW',
         },
       ])
-    }, 260)
-  }, [])
 
-  const updateProposedRuleSummary = useCallback(
+      window.setTimeout(() => {
+        const care = buildCareProposal(clean, parents)
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `m-prop-${Date.now()}`,
+            sender: 'charlie',
+            type: 'care-proposal',
+            saved: false,
+            care,
+            time: 'NOW',
+          },
+        ])
+      }, 260)
+    },
+    [parents],
+  )
+
+  const updateProposedCareSummary = useCallback(
     (messageId: string, nextSummary: string) => {
       setMessages((prev) =>
         prev.map((m) =>
-          m.id === messageId && m.type === 'rule-proposal'
-            ? { ...m, rule: { ...m.rule, summary: nextSummary } }
+          m.id === messageId && m.type === 'care-proposal'
+            ? { ...m, care: { ...m.care, summary: nextSummary } }
             : m,
         ),
       )
@@ -183,59 +192,88 @@ export function useCharlieState() {
     [],
   )
 
-  const saveProposedRule = useCallback(
+  const saveProposedCare = useCallback(
     (messageId: string) => {
       const target = messages.find(
-        (m) => m.id === messageId && m.type === 'rule-proposal',
+        (m) => m.id === messageId && m.type === 'care-proposal',
       )
-      if (!target || target.type !== 'rule-proposal' || target.saved) return
+      if (!target || target.type !== 'care-proposal' || target.saved) return
 
       setMessages((prev) =>
         prev.map((m) =>
-          m.id === messageId && m.type === 'rule-proposal'
+          m.id === messageId && m.type === 'care-proposal'
             ? { ...m, saved: true }
             : m,
         ),
       )
 
-      setRules((prev) => [
+      setCareItems((prev) => [
         {
-          id: `r-${Date.now()}`,
+          id: `c-${Date.now()}`,
           type: 'custom',
-          title: target.rule.title,
-          summary: target.rule.summary,
-          chips: target.rule.chips,
+          category: target.care.category,
+          parentIds: target.care.parentIds,
+          title: target.care.title,
+          summary: target.care.summary,
+          chips: target.care.chips,
           active: true,
         },
         ...prev,
       ])
 
-      showToast(`Saved "${target.rule.title}"`)
+      showToast(`Added "${target.care.title}" to Care`)
     },
     [messages, showToast],
   )
 
-  const toggleRuleActive = useCallback(
-    (ruleId: string) => {
-      const rule = rules.find((r) => r.id === ruleId)
-      if (!rule) return
-      const nextActive = !rule.active
-      setRules((prev) =>
-        prev.map((r) => (r.id === ruleId ? { ...r, active: nextActive } : r)),
+  const toggleCareActive = useCallback(
+    (careId: string) => {
+      const item = careItems.find((r) => r.id === careId)
+      if (!item) return
+      const nextActive = !item.active
+      setCareItems((prev) =>
+        prev.map((r) => (r.id === careId ? { ...r, active: nextActive } : r)),
       )
-      showToast(`${rule.title} ${nextActive ? 'active' : 'paused'}`)
+      showToast(`${item.title} ${nextActive ? 'active' : 'paused'}`)
     },
-    [rules, showToast],
+    [careItems, showToast],
   )
 
-  const toggleRuleExpanded = useCallback((ruleId: string) => {
-    setExpandedRuleId((prev) => (prev === ruleId ? null : ruleId))
+  const toggleCareExpanded = useCallback((careId: string) => {
+    setExpandedCareId((prev) => (prev === careId ? null : careId))
   }, [])
 
-  const updateShieldThreshold = useCallback((ruleId: string, amount: number) => {
-    setRules((prev) =>
+  const toggleCareParent = useCallback(
+    (careId: string, parentId: string) => {
+      const item = careItems.find((r) => r.id === careId)
+      if (!item) return
+      const hasParent = item.parentIds.includes(parentId)
+      if (hasParent && item.parentIds.length === 1) {
+        showToast('At least one person must stay selected')
+        return
+      }
+      const nextParentIds = hasParent
+        ? item.parentIds.filter((id) => id !== parentId)
+        : [...item.parentIds, parentId]
+
+      setCareItems((prev) =>
+        prev.map((r) =>
+          r.id === careId ? { ...r, parentIds: nextParentIds } : r,
+        ),
+      )
+      const parentLabel =
+        parents.find((p) => p.id === parentId)?.label ?? 'Parent'
+      showToast(
+        `${hasParent ? 'Removed' : 'Added'} ${parentLabel} · ${item.title}`,
+      )
+    },
+    [careItems, parents, showToast],
+  )
+
+  const updateShieldThreshold = useCallback((careId: string, amount: number) => {
+    setCareItems((prev) =>
       prev.map((r) =>
-        r.id === ruleId
+        r.id === careId
           ? {
               ...r,
               alertThreshold: amount,
@@ -251,13 +289,13 @@ export function useCharlieState() {
   }, [])
 
   const toggleShieldWarnParent = useCallback(
-    (ruleId: string) => {
-      const rule = rules.find((r) => r.id === ruleId)
-      if (!rule) return
-      const nextWarn = !rule.warnParent
-      setRules((prev) =>
+    (careId: string) => {
+      const item = careItems.find((r) => r.id === careId)
+      if (!item) return
+      const nextWarn = !item.warnParent
+      setCareItems((prev) =>
         prev.map((r) =>
-          r.id === ruleId
+          r.id === careId
             ? {
                 ...r,
                 warnParent: nextWarn,
@@ -272,19 +310,19 @@ export function useCharlieState() {
       )
       showToast(nextWarn ? 'Parent warnings on' : 'Alerting you only')
     },
-    [rules, showToast],
+    [careItems, showToast],
   )
 
-  const updatePharmacyCap = useCallback((ruleId: string, cap: number) => {
-    setRules((prev) =>
+  const updatePharmacyCap = useCallback((careId: string, cap: number) => {
+    setCareItems((prev) =>
       prev.map((r) =>
-        r.id === ruleId
+        r.id === careId
           ? {
               ...r,
               copayCap: cap,
               chips: [
                 'CVS + Clinic Email',
-                'Ask Mom',
+                'Ask First',
                 `Cap $${cap} · ${r.fulfillment ?? 'Delivery'}`,
               ],
             }
@@ -294,16 +332,16 @@ export function useCharlieState() {
   }, [])
 
   const updatePharmacyFulfillment = useCallback(
-    (ruleId: string, fulfillment: FulfillmentMode) => {
-      setRules((prev) =>
+    (careId: string, fulfillment: FulfillmentMode) => {
+      setCareItems((prev) =>
         prev.map((r) =>
-          r.id === ruleId
+          r.id === careId
             ? {
                 ...r,
                 fulfillment,
                 chips: [
                   'CVS + Clinic Email',
-                  'Ask Mom',
+                  'Ask First',
                   `Cap $${r.copayCap ?? 25} · ${fulfillment}`,
                 ],
               }
@@ -316,10 +354,10 @@ export function useCharlieState() {
   )
 
   const updateGroupMode = useCallback(
-    (ruleId: string, groupMode: GroupFactCheckMode) => {
-      setRules((prev) =>
+    (careId: string, groupMode: GroupFactCheckMode) => {
+      setCareItems((prev) =>
         prev.map((r) =>
-          r.id === ruleId
+          r.id === careId
             ? {
                 ...r,
                 groupMode,
@@ -334,14 +372,18 @@ export function useCharlieState() {
   )
 
   const updateWellnessSilenceDays = useCallback(
-    (ruleId: string, silenceDays: number) => {
-      setRules((prev) =>
+    (careId: string, silenceDays: number) => {
+      setCareItems((prev) =>
         prev.map((r) =>
-          r.id === ruleId
+          r.id === careId
             ? {
                 ...r,
                 silenceDays,
-                chips: ['Sun 6:00 PM', `Silence > ${silenceDays}d`, 'Summary Only'],
+                chips: [
+                  'Sun 6:00 PM',
+                  `Silence > ${silenceDays}d`,
+                  'Summary Only',
+                ],
               }
             : r,
         ),
@@ -352,10 +394,10 @@ export function useCharlieState() {
   )
 
   const updateBookingNoAck = useCallback(
-    (ruleId: string, noAckHours: number) => {
-      setRules((prev) =>
+    (careId: string, noAckHours: number) => {
+      setCareItems((prev) =>
         prev.map((r) =>
-          r.id === ruleId
+          r.id === careId
             ? {
                 ...r,
                 noAckHours,
@@ -374,13 +416,13 @@ export function useCharlieState() {
   )
 
   const toggleBookingSiblingBackup = useCallback(
-    (ruleId: string) => {
-      const rule = rules.find((r) => r.id === ruleId)
-      if (!rule) return
-      const nextBackup = !rule.siblingBackup
-      setRules((prev) =>
+    (careId: string) => {
+      const item = careItems.find((r) => r.id === careId)
+      if (!item) return
+      const nextBackup = !item.siblingBackup
+      setCareItems((prev) =>
         prev.map((r) =>
-          r.id === ruleId
+          r.id === careId
             ? {
                 ...r,
                 siblingBackup: nextBackup,
@@ -395,14 +437,14 @@ export function useCharlieState() {
       )
       showToast(nextBackup ? 'May backup enabled' : 'Escalating to you only')
     },
-    [rules, showToast],
+    [careItems, showToast],
   )
 
-  const updateRuleDigestTime = useCallback(
-    (ruleId: string, deliveryTime: string) => {
-      setRules((prev) =>
+  const updateCareDigestTime = useCallback(
+    (careId: string, deliveryTime: string) => {
+      setCareItems((prev) =>
         prev.map((r) =>
-          r.id === ruleId
+          r.id === careId
             ? {
                 ...r,
                 deliveryTime,
@@ -417,14 +459,14 @@ export function useCharlieState() {
   )
 
   const notifyThresholdSaved = useCallback(() => {
-    showToast('Guardrail updated')
+    showToast('Care guardrail updated')
   }, [showToast])
 
-  const deleteRule = useCallback(
-    (ruleId: string) => {
-      setRules((prev) => prev.filter((r) => r.id !== ruleId))
-      setExpandedRuleId((prev) => (prev === ruleId ? null : prev))
-      showToast('Rule removed')
+  const deleteCareItem = useCallback(
+    (careId: string) => {
+      setCareItems((prev) => prev.filter((r) => r.id !== careId))
+      setExpandedCareId((prev) => (prev === careId ? null : prev))
+      showToast('Removed from Care')
     },
     [showToast],
   )
@@ -522,24 +564,28 @@ export function useCharlieState() {
     setActiveTab,
     feedFilter,
     setFeedFilter,
-    expandedRuleId,
+    careParentFilter,
+    setCareParentFilter,
+    expandedCareId,
     darkMode,
     setDarkMode,
+    parents,
     messages,
     needsYou,
     feedEntries,
-    rules,
+    careItems,
     accounts,
     hasDisconnectedAccount,
     toastMessage,
     toastVisible,
     resolveNeed,
-    saveFeedSuggestedRule,
+    saveFeedSuggestedCare,
     sendUserMessage,
-    updateProposedRuleSummary,
-    saveProposedRule,
-    toggleRuleActive,
-    toggleRuleExpanded,
+    updateProposedCareSummary,
+    saveProposedCare,
+    toggleCareActive,
+    toggleCareExpanded,
+    toggleCareParent,
     updateShieldThreshold,
     toggleShieldWarnParent,
     updatePharmacyCap,
@@ -548,9 +594,9 @@ export function useCharlieState() {
     updateWellnessSilenceDays,
     updateBookingNoAck,
     toggleBookingSiblingBackup,
-    updateRuleDigestTime,
+    updateCareDigestTime,
     notifyThresholdSaved,
-    deleteRule,
+    deleteCareItem,
     toggleAccount,
   }
 }

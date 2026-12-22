@@ -1,17 +1,42 @@
+import dadAvatar from '../assets/avatars/dad.jpg?inline'
+import momAvatar from '../assets/avatars/mom.jpg?inline'
 import bakingPhoto from '../assets/photos/baking.jpg?inline'
 import bikePhoto from '../assets/photos/bike.jpg?inline'
 import soccerPhoto from '../assets/photos/soccer.jpg?inline'
 import type {
+  CareCategory,
+  CareItem,
   ChatMessage,
   ConnectedAccount,
   FamilyMember,
   FeedEntry,
   GroupFactCheckMode,
   NeedItem,
-  ProposedRulePayload,
+  ParentProfile,
+  ProposedCarePayload,
   QuickChip,
-  RuleItem,
 } from '../types/charlie'
+
+export const INITIAL_PARENTS: ParentProfile[] = [
+  {
+    id: 'p-mom',
+    label: 'Mom',
+    avatar: momAvatar,
+    channel: 'WeChat · Chinese & English',
+  },
+  {
+    id: 'p-dad',
+    label: 'Dad',
+    avatar: dadAvatar,
+    channel: 'WeChat · Chinese & English',
+  },
+]
+
+export const CARE_CATEGORIES: { id: CareCategory; label: string }[] = [
+  { id: 'safety', label: 'Safety' },
+  { id: 'health', label: 'Health & Visits' },
+  { id: 'connection', label: 'Connection' },
+]
 
 export const QUICK_CHIPS: QuickChip[] = [
   {
@@ -114,10 +139,12 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
         primary: true,
         result: 'Approved $18 CVS delivery · Arriving Thu',
         chip: 'Refill',
-        suggestRule: {
+        suggestCare: {
           title: 'Auto-approve CVS up to $25',
           summary:
             'Ask Mom in WeChat to confirm delivery; auto-pay CVS refills up to $25 on Virtual Card.',
+          category: 'health',
+          parentIds: ['p-mom'],
           chips: ['CVS email', 'Ask Mom', 'Cap $25'],
         },
       },
@@ -259,32 +286,25 @@ export const INITIAL_FEED_ENTRIES: FeedEntry[] = [
   },
 ]
 
-export const INITIAL_RULES: RuleItem[] = [
+export const INITIAL_CARE_ITEMS: CareItem[] = [
   {
     id: 'r-shield',
     type: 'shield',
+    category: 'safety',
+    parentIds: ['p-mom', 'p-dad'],
     title: 'Scam & Spend Shield',
     summary:
-      'Watch email alerts, card charges over $50, and group chats for scams. Warn Mom & Dad in WeChat first; alert me if money is requested.',
+      'Watch email alerts, card charges over $50, and group chats for scams. Warn in WeChat first; alert me if money is requested.',
     chips: ['Email + Card + Groups', 'Alert > $50', 'Warn Parent'],
     alertThreshold: 50,
     warnParent: true,
     active: true,
   },
   {
-    id: 'r-pharmacy',
-    type: 'pharmacy',
-    title: "Mom's Pharmacy & Clinic Mail",
-    summary:
-      'Watch CVS & clinic emails. Translate summaries for Mom in WeChat and ask before confirming refills. Auto-pay up to $25; escalate price jumps.',
-    chips: ['CVS + Clinic Email', 'Ask Mom', 'Cap $25 · Delivery'],
-    copayCap: 25,
-    fulfillment: 'Delivery',
-    active: true,
-  },
-  {
     id: 'r-group',
     type: 'group',
+    category: 'safety',
+    parentIds: ['p-dad'],
     title: 'Group Chat Fact-Check',
     summary:
       'Stay quiet in Mahjong & Family chats unless high-risk health or scam rumors appear. Clarify gently in Chinese; alert me only if meds change.',
@@ -293,21 +313,26 @@ export const INITIAL_RULES: RuleItem[] = [
     active: true,
   },
   {
-    id: 'r-wellness',
-    type: 'wellness',
-    title: 'Weekly Wellness Pulse',
+    id: 'r-pharmacy',
+    type: 'pharmacy',
+    category: 'health',
+    parentIds: ['p-mom'],
+    title: 'Pharmacy & Clinic Mail',
     summary:
-      'Track passive reactions to photo digests & reminders plus 2 light check-ins/week. Send Sunday 6 PM digest; flag early if quiet for 3 days.',
-    chips: ['Sun 6:00 PM', 'Silence > 3d', 'Summary Only'],
-    silenceDays: 3,
+      'Watch CVS & clinic emails. Translate summaries in WeChat and ask before confirming refills. Auto-pay up to $25; escalate price jumps.',
+    chips: ['CVS + Clinic Email', 'Ask First', 'Cap $25 · Delivery'],
+    copayCap: 25,
+    fulfillment: 'Delivery',
     active: true,
   },
   {
     id: 'r-lin',
     type: 'booking',
+    category: 'health',
+    parentIds: ['p-dad'],
     title: 'Dr. Lin & Ride Backup',
     summary:
-      'Propose slots in WeChat, ask me before fees, and remind Dad before visits. Escalate if unanswered after 6h, with backup handoff to May.',
+      'Propose slots in WeChat, ask me before fees, and remind before visits. Escalate if unanswered after 6h, with backup handoff to May.',
     chips: ['Fee Gate', 'No Ack > 6h', 'Backup: May'],
     noAckHours: 6,
     siblingBackup: true,
@@ -316,11 +341,25 @@ export const INITIAL_RULES: RuleItem[] = [
   {
     id: 'r-digest',
     type: 'digest',
+    category: 'connection',
+    parentIds: ['p-mom', 'p-dad'],
     title: 'Daily Grandkids Digest',
     summary:
       'Share up to 4 sharp family photos from the shared album at 5:00 PM. Skip school forms and screenshots.',
     chips: ['Shared Album', '5:00 PM Daily', 'Max 4 Photos'],
     deliveryTime: '5:00 PM',
+    active: true,
+  },
+  {
+    id: 'r-wellness',
+    type: 'wellness',
+    category: 'connection',
+    parentIds: ['p-mom', 'p-dad'],
+    title: 'Weekly Wellness Pulse',
+    summary:
+      'Track passive reactions to photo digests & reminders plus 2 light check-ins/week. Send Sunday 6 PM digest; flag early if quiet for 3 days.',
+    chips: ['Sun 6:00 PM', 'Silence > 3d', 'Summary Only'],
+    silenceDays: 3,
     active: true,
   },
 ]
@@ -369,8 +408,18 @@ export const FAMILY_CIRCLE: FamilyMember[] = [
   { id: 'may', name: 'May', role: 'Backup sibling · 2h handoff' },
 ]
 
-export function buildRuleProposal(input: string): ProposedRulePayload {
+export function buildCareProposal(
+  input: string,
+  parents: ParentProfile[],
+): ProposedCarePayload {
   const lower = input.toLowerCase()
+  const allParentIds = parents.map((p) => p.id)
+
+  const matchedParentIds = parents
+    .filter((p) => lower.includes(p.label.toLowerCase()))
+    .map((p) => p.id)
+  const parentIds =
+    matchedParentIds.length > 0 ? matchedParentIds : allParentIds
 
   if (
     lower.includes('cvs') ||
@@ -378,9 +427,11 @@ export function buildRuleProposal(input: string): ProposedRulePayload {
     lower.includes('pharmacy')
   ) {
     return {
-      title: "Mom's Pharmacy Refills",
+      title: 'Pharmacy Refills',
       summary: input,
-      chips: ['CVS email', 'Ask Mom', 'Cap $25'],
+      category: 'health',
+      parentIds,
+      chips: ['CVS email', 'Ask First', 'Cap $25'],
     }
   }
 
@@ -392,6 +443,8 @@ export function buildRuleProposal(input: string): ProposedRulePayload {
     return {
       title: 'Wellness Drift Check-In',
       summary: input,
+      category: 'connection',
+      parentIds,
       chips: ['Passive signals', 'Silence > 2d', 'Notify You'],
     }
   }
@@ -404,6 +457,8 @@ export function buildRuleProposal(input: string): ProposedRulePayload {
     return {
       title: 'Ride & Sibling Backup',
       summary: input,
+      category: 'health',
+      parentIds,
       chips: ['WeChat reply', 'You → May (2h)', 'Shared'],
     }
   }
@@ -416,13 +471,17 @@ export function buildRuleProposal(input: string): ProposedRulePayload {
     return {
       title: 'Scam & Spend Guardrail',
       summary: input,
+      category: 'safety',
+      parentIds,
       chips: ['Email + Card', 'Warn Parent', 'Escalate > $50'],
     }
   }
 
   return {
-    title: 'New Standing Rule',
+    title: 'New Care Plan',
     summary: input,
+    category: 'connection',
+    parentIds,
     chips: ['Watch source', 'Prompt Parent', 'Ask if unsure'],
   }
 }

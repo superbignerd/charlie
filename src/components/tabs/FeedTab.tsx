@@ -8,7 +8,7 @@ import type {
   FeedFilter,
   NeedAction,
   NeedItem,
-  ProposedRulePayload,
+  ProposedCarePayload,
 } from '../../types/charlie'
 import { CardIcon } from '../Icons'
 
@@ -22,9 +22,9 @@ interface FeedTabProps {
     resultText: string,
     chip?: string,
     reconnectGoogle?: boolean,
-    suggestRule?: ProposedRulePayload,
+    suggestCare?: ProposedCarePayload,
   ) => void
-  onSaveSuggestedRule: (entryId: string) => void
+  onSaveSuggestedCare: (entryId: string) => void
 }
 
 type UnifiedFeedItem =
@@ -100,7 +100,7 @@ export function FeedTab({
   entries,
   onChangeFilter,
   onResolveNeed,
-  onSaveSuggestedRule,
+  onSaveSuggestedCare,
 }: FeedTabProps) {
   const [resolvingIds, setResolvingIds] = useState<Record<string, boolean>>({})
   const openCount = needsYou.length
@@ -119,7 +119,7 @@ export function FeedTab({
         action.result,
         action.chip,
         action.reconnectGoogle,
-        action.suggestRule,
+        action.suggestCare,
       )
       setResolvingIds((prev) => {
         const next = { ...prev }
@@ -326,22 +326,22 @@ export function FeedTab({
                     </p>
                   )}
 
-                  {item.suggestedRule && (
+                  {item.suggestedCare && (
                     <div className="mx-4 mt-2.5 pt-2.5 border-t border-slate-900/[0.06] dark:border-white/[0.07] flex items-center justify-between gap-2">
                       <span className="type-meta text-slate-500 dark:text-slate-400 truncate">
-                        {item.suggestedRule.title}
+                        {item.suggestedCare.title}
                       </span>
-                      {item.suggestedRuleSaved ? (
+                      {item.suggestedCareSaved ? (
                         <span className="type-eyebrow status-ok-text shrink-0">
-                          Saved
+                          Added
                         </span>
                       ) : (
                         <button
                           type="button"
-                          onClick={() => onSaveSuggestedRule(item.id)}
+                          onClick={() => onSaveSuggestedCare(item.id)}
                           className="btn-tap accent-solid type-control font-semibold px-2.5 py-1 rounded-lg shrink-0 cursor-pointer"
                         >
-                          Save as Rule
+                          Add to Care
                         </button>
                       )}
                     </div>

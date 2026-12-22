@@ -1,5 +1,5 @@
 import type { TabId } from '../types/charlie'
-import { ChatIcon, FeedIcon, GearIcon, SlidersIcon } from './Icons'
+import { ChatIcon, FeedIcon, GearIcon, HeartIcon } from './Icons'
 
 interface BottomNavProps {
   activeTab: TabId
@@ -57,13 +57,13 @@ export function BottomNav({
           </button>
 
           <button
-            id="tab-rules"
+            id="tab-care"
             type="button"
-            onClick={() => onSelectTab('rules')}
-            className={tabClass('rules')}
+            onClick={() => onSelectTab('care')}
+            className={tabClass('care')}
           >
-            <SlidersIcon className="w-[17px] h-[17px]" />
-            <span>Rules</span>
+            <HeartIcon className="w-[17px] h-[17px]" />
+            <span>Care</span>
           </button>
 
           <button
