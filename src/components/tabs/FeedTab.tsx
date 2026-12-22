@@ -54,6 +54,8 @@ function ActorBadge({
     )
   }
 
+  const monogram = actor === 'Dr. Lin' ? 'DL' : 'C'
+
   const toneClass =
     tone === 'gate'
       ? 'bg-[#C9924A]/18 status-gate-text ring-1 ring-[#C9924A]/30'
@@ -61,10 +63,10 @@ function ActorBadge({
 
   return (
     <span
-      className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center type-control font-semibold ${toneClass}`}
+      className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center type-meta font-semibold tracking-tight ${toneClass}`}
       aria-hidden="true"
     >
-      C
+      {monogram}
     </span>
   )
 }

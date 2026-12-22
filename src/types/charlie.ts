@@ -1,6 +1,6 @@
 export type TabId = 'feed' | 'chat' | 'rules' | 'settings'
 export type FeedFilter = 'all' | 'needs'
-export type FeedActor = 'Mom' | 'Dad' | 'Mom & Dad' | 'Charlie'
+export type FeedActor = 'Mom' | 'Dad' | 'Dr. Lin' | 'Charlie'
 export type FeedDayGroup = 'Today' | 'Yesterday' | 'Sunday'
 
 export interface TextMessage {
