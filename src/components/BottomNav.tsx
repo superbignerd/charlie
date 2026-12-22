@@ -1,5 +1,5 @@
 import type { TabId } from '../types/charlie'
-import { ChatIcon, ClockIcon, MenuIcon, SlidersIcon } from './Icons'
+import { ChatIcon, ClockIcon, GearIcon, SlidersIcon } from './Icons'
 
 interface BottomNavProps {
   activeTab: TabId
@@ -67,21 +67,21 @@ export function BottomNav({
           </button>
 
           <button
-            id="tab-menu"
+            id="tab-settings"
             type="button"
-            onClick={() => onSelectTab('menu')}
-            className={tabClass('menu')}
+            onClick={() => onSelectTab('settings')}
+            className={tabClass('settings')}
           >
             <span className="relative inline-flex">
-              <MenuIcon className="w-[17px] h-[17px]" />
+              <GearIcon className="w-[17px] h-[17px]" />
               {hasDisconnectedAccount && (
                 <span
-                  id="menu-dot"
+                  id="settings-dot"
                   className="absolute -top-0.5 -right-1 w-2 h-2 rounded-full status-gate-bg ring-2 ring-[#F3F4F6] dark:ring-[#0B0D12]"
                 />
               )}
             </span>
-            <span>Menu</span>
+            <span>Settings</span>
           </button>
         </div>
       </nav>

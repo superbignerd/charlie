@@ -5,8 +5,8 @@ import { PhoneFrame } from './components/PhoneFrame'
 import { Toast } from './components/Toast'
 import { ActivityTab } from './components/tabs/ActivityTab'
 import { ChatTab } from './components/tabs/ChatTab'
-import { MenuTab } from './components/tabs/MenuTab'
 import { RulesTab } from './components/tabs/RulesTab'
+import { SettingsTab } from './components/tabs/SettingsTab'
 import { useCharlieState } from './hooks/useCharlieState'
 
 export function App() {
@@ -72,8 +72,8 @@ export function App() {
           />
         )}
 
-        {charlie.activeTab === 'menu' && (
-          <MenuTab
+        {charlie.activeTab === 'settings' && (
+          <SettingsTab
             darkMode={charlie.darkMode}
             accounts={charlie.accounts}
             onSetDarkMode={charlie.setDarkMode}

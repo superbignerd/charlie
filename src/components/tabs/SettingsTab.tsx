@@ -1,22 +1,24 @@
 import type { ConnectedAccount } from '../../types/charlie'
 import { MoonIcon, SunIcon } from '../Icons'
 
-interface MenuTabProps {
+interface SettingsTabProps {
   darkMode: boolean
   accounts: ConnectedAccount[]
   onSetDarkMode: (dark: boolean) => void
   onToggleAccount: (accountId: string) => void
 }
 
-export function MenuTab({
+export function SettingsTab({
   darkMode,
   accounts,
   onSetDarkMode,
   onToggleAccount,
-}: MenuTabProps) {
+}: SettingsTabProps) {
   return (
     <div className="anim-enter space-y-5">
-      <h1 className="type-title text-slate-900 dark:text-white px-0.5">Menu</h1>
+      <h1 className="type-title text-slate-900 dark:text-white px-0.5">
+        Settings
+      </h1>
 
       {/* Appearance */}
       <section className="space-y-2">
