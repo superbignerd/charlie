@@ -5,9 +5,10 @@ import { ArrowUpIcon } from './Icons'
 interface ChatComposerProps {
   inputRef: RefObject<HTMLInputElement | null>
   onSend: (text: string) => void
+  onFocus?: () => void
 }
 
-export function ChatComposer({ inputRef, onSend }: ChatComposerProps) {
+export function ChatComposer({ inputRef, onSend, onFocus }: ChatComposerProps) {
   const [draft, setDraft] = useState('')
   const [focused, setFocused] = useState(false)
 
@@ -38,7 +39,10 @@ export function ChatComposer({ inputRef, onSend }: ChatComposerProps) {
           id="chat-input"
           type="text"
           value={draft}
-          onFocus={() => setFocused(true)}
+          onFocus={() => {
+            setFocused(true)
+            onFocus?.()
+          }}
           onBlur={() => setFocused(false)}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Message Charlie or drop a note..."

@@ -31,7 +31,7 @@ export function App() {
 
   const handleScroll = () => {
     const el = screenRef.current
-    if (!el || charlie.activeTab === 'chat') return
+    if (!el) return
 
     const current = el.scrollTop
     const delta = current - lastScrollTopRef.current
@@ -138,6 +138,7 @@ export function App() {
             <ChatComposer
               inputRef={chatInputRef}
               onSend={charlie.sendUserMessage}
+              onFocus={() => setNavDimmed(false)}
             />
           </div>
         )}
@@ -146,7 +147,7 @@ export function App() {
           activeTab={charlie.activeTab}
           openNeedsCount={charlie.needsYou.length}
           hasDisconnectedAccount={charlie.hasDisconnectedAccount}
-          dimmed={charlie.activeTab !== 'chat' && navDimmed}
+          dimmed={navDimmed}
           onSelectTab={handleSelectTab}
           onWake={() => setNavDimmed(false)}
         />

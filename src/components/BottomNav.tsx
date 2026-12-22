@@ -27,8 +27,8 @@ export function BottomNav({
     <nav
       aria-label="Primary Tabs"
       onPointerDown={onWake}
-      className={`pointer-events-auto liquid-glass border-x-0 border-b-0 px-2 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] transition-opacity duration-200 ${
-        dimmed ? 'opacity-25' : 'opacity-100'
+      className={`pointer-events-auto nav-surface px-2 pt-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] transition-opacity duration-200 ${
+        dimmed ? 'opacity-30' : 'opacity-100'
       }`}
     >
       <div className="grid grid-cols-4 gap-1">

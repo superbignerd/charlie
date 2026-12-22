@@ -28,6 +28,19 @@
     0 14px 32px -12px rgba(0, 0, 0, 0.62);
 }
 
+.nav-surface {
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  background: rgba(248, 249, 251, 0.94);
+  border-top: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 -6px 20px -10px rgba(15, 23, 42, 0.10);
+}
+.dark .nav-surface {
+  background: rgba(14, 17, 24, 0.94);
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 -8px 24px -10px rgba(0, 0, 0, 0.55);
+}
+
 .liquid-glass-btn {
   backdrop-filter: blur(28px) saturate(150%);
   -webkit-backdrop-filter: blur(28px) saturate(150%);
