@@ -64,10 +64,10 @@ export function App() {
         {charlie.activeTab === 'care' && (
           <CareTab
             parents={charlie.parents}
-            parentFilter={charlie.careParentFilter}
+            categoryFilter={charlie.careCategoryFilter}
             items={charlie.careItems}
             expandedCareId={charlie.expandedCareId}
-            onChangeParentFilter={charlie.setCareParentFilter}
+            onChangeCategoryFilter={charlie.setCareCategoryFilter}
             onNewCare={handleNewCare}
             onToggleCareActive={charlie.toggleCareActive}
             onToggleCareExpanded={charlie.toggleCareExpanded}

@@ -6,6 +6,7 @@ import {
   SILENCE_DAYS,
 } from '../../data/initialState'
 import type {
+  CareCategory,
   CareItem,
   FulfillmentMode,
   GroupFactCheckMode,
@@ -14,10 +15,10 @@ import type {
 
 interface CareTabProps {
   parents: ParentProfile[]
-  parentFilter: string
+  categoryFilter: 'all' | CareCategory
   items: CareItem[]
   expandedCareId: string | null
-  onChangeParentFilter: (parentId: string) => void
+  onChangeCategoryFilter: (category: 'all' | CareCategory) => void
   onNewCare: () => void
   onToggleCareActive: (careId: string) => void
   onToggleCareExpanded: (careId: string) => void
@@ -75,10 +76,10 @@ function ParentAvatarStack({
 
 export function CareTab({
   parents,
-  parentFilter,
+  categoryFilter,
   items,
   expandedCareId,
-  onChangeParentFilter,
+  onChangeCategoryFilter,
   onNewCare,
   onToggleCareActive,
   onToggleCareExpanded,
@@ -95,16 +96,16 @@ export function CareTab({
   onThresholdCommit,
   onDeleteCareItem,
 }: CareTabProps) {
-  const showParentFilters = parents.length > 1
+  const hasMultipleParents = parents.length > 1
 
-  const filteredItems =
-    parentFilter === 'all'
-      ? items
-      : items.filter((item) => item.parentIds.includes(parentFilter))
+  const visibleCategories =
+    categoryFilter === 'all'
+      ? CARE_CATEGORIES
+      : CARE_CATEGORIES.filter((c) => c.id === categoryFilter)
 
   return (
     <div className="anim-enter">
-      {/* Header + Dynamic Person Filters */}
+      {/* Header + Category Filter Pills */}
       <div className="px-4 pb-2.5 border-b border-slate-900/[0.07] dark:border-white/[0.08] space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <h1 className="type-title text-slate-900 dark:text-white">Care</h1>
@@ -118,74 +119,63 @@ export function CareTab({
           </button>
         </div>
 
-        {showParentFilters && (
-          <div
-            role="tablist"
-            aria-label="Filter care by person"
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+        <div
+          role="tablist"
+          aria-label="Filter care by category"
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={categoryFilter === 'all'}
+            onClick={() => onChangeCategoryFilter('all')}
+            className={`btn-tap shrink-0 type-control font-medium px-3 py-1 rounded-full transition-colors cursor-pointer ${
+              categoryFilter === 'all'
+                ? 'accent-solid'
+                : 'surface-card text-slate-600 dark:text-slate-300'
+            }`}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={parentFilter === 'all'}
-              onClick={() => onChangeParentFilter('all')}
-              className={`btn-tap shrink-0 type-control font-medium px-3 py-1 rounded-full transition-colors cursor-pointer ${
-                parentFilter === 'all'
-                  ? 'accent-solid'
-                  : 'surface-card text-slate-600 dark:text-slate-300'
-              }`}
-            >
-              All
-            </button>
+            All
+          </button>
 
-            {parents.map((parent) => {
-              const active = parentFilter === parent.id
-              return (
-                <button
-                  key={parent.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => onChangeParentFilter(parent.id)}
-                  className={`btn-tap shrink-0 inline-flex items-center gap-1.5 type-control font-medium pl-1.5 pr-3 py-1 rounded-full transition-colors cursor-pointer ${
-                    active
-                      ? 'accent-solid'
-                      : 'surface-card text-slate-600 dark:text-slate-300'
-                  }`}
-                >
-                  {parent.avatar ? (
-                    <img
-                      src={parent.avatar}
-                      alt=""
-                      className="w-4 h-4 rounded-full object-cover"
-                    />
-                  ) : (
-                    <span className="w-4 h-4 rounded-full bg-current/15 text-[10px] font-semibold flex items-center justify-center">
-                      {parent.label[0]}
-                    </span>
-                  )}
-                  <span>{parent.label}</span>
-                </button>
-              )
-            })}
-          </div>
-        )}
+          {CARE_CATEGORIES.map((category) => {
+            const active = categoryFilter === category.id
+            return (
+              <button
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onChangeCategoryFilter(category.id)}
+                className={`btn-tap shrink-0 type-control font-medium px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                  active
+                    ? 'accent-solid'
+                    : 'surface-card text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {category.label}
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       {/* Categorized Full-Bleed Care Sections */}
-      {CARE_CATEGORIES.map((category) => {
-        const categoryItems = filteredItems.filter(
+      {visibleCategories.map((category) => {
+        const categoryItems = items.filter(
           (item) => item.category === category.id,
         )
         if (categoryItems.length === 0) return null
 
         return (
           <section key={category.id}>
-            <div className="px-4 pt-3 pb-1.5 bg-slate-900/[0.025] dark:bg-white/[0.02] border-b border-slate-900/[0.06] dark:border-white/[0.06]">
-              <p className="type-eyebrow text-slate-500 dark:text-slate-400">
-                {category.label}
-              </p>
-            </div>
+            {categoryFilter === 'all' && (
+              <div className="px-4 pt-3 pb-1.5 bg-slate-900/[0.025] dark:bg-white/[0.02] border-b border-slate-900/[0.06] dark:border-white/[0.06]">
+                <p className="type-eyebrow text-slate-500 dark:text-slate-400">
+                  {category.label}
+                </p>
+              </div>
+            )}
 
             {categoryItems.map((item) => {
               const isOpen = expandedCareId === item.id
@@ -207,7 +197,7 @@ export function CareTab({
                         <h2 className="type-heading text-slate-900 dark:text-white truncate">
                           {item.title}
                         </h2>
-                        {showParentFilters && (
+                        {hasMultipleParents && (
                           <ParentAvatarStack
                             parentIds={item.parentIds}
                             parents={parents}
@@ -249,7 +239,7 @@ export function CareTab({
 
                   {isOpen && (
                     <div className="mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] anim-enter space-y-3">
-                      {showParentFilters && (
+                      {hasMultipleParents && (
                         <div className="flex items-center justify-between gap-2">
                           <span className="type-meta text-slate-500 dark:text-slate-400">
                             Applies to

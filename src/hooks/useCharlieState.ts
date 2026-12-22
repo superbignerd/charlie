@@ -9,6 +9,7 @@ import {
   INITIAL_PARENTS,
 } from '../data/initialState'
 import type {
+  CareCategory,
   CareItem,
   ChatMessage,
   ConnectedAccount,
@@ -25,7 +26,9 @@ import type {
 export function useCharlieState() {
   const [activeTab, setActiveTab] = useState<TabId>('feed')
   const [feedFilter, setFeedFilter] = useState<FeedFilter>('all')
-  const [careParentFilter, setCareParentFilter] = useState<string>('all')
+  const [careCategoryFilter, setCareCategoryFilter] = useState<
+    'all' | CareCategory
+  >('all')
   const [expandedCareId, setExpandedCareId] = useState<string | null>(null)
   const [darkMode, setDarkMode] = useState(true)
 
@@ -564,8 +567,8 @@ export function useCharlieState() {
     setActiveTab,
     feedFilter,
     setFeedFilter,
-    careParentFilter,
-    setCareParentFilter,
+    careCategoryFilter,
+    setCareCategoryFilter,
     expandedCareId,
     darkMode,
     setDarkMode,
