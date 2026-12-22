@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import dadAvatar from '../../assets/avatars/dad.jpg?inline'
+import momAvatar from '../../assets/avatars/mom.jpg?inline'
 import type {
   FeedActor,
   FeedDayGroup,
@@ -37,22 +39,32 @@ function ActorBadge({
   actor: FeedActor
   tone?: 'gate' | 'neutral' | 'accent'
 }) {
-  const initials =
-    actor === 'Mom & Dad' ? 'M·D' : actor === 'Charlie' ? 'C' : actor[0]
+  if (actor === 'Mom' || actor === 'Dad') {
+    const src = actor === 'Mom' ? momAvatar : dadAvatar
+    return (
+      <img
+        src={src}
+        alt={actor}
+        className={`shrink-0 w-8 h-8 rounded-full object-cover ${
+          tone === 'gate'
+            ? 'ring-2 ring-[#C9924A]/60'
+            : 'ring-1 ring-slate-900/10 dark:ring-white/15'
+        }`}
+      />
+    )
+  }
 
   const toneClass =
     tone === 'gate'
-      ? 'bg-[#C9924A]/18 status-gate-text'
-      : tone === 'accent'
-        ? 'bg-[#6E85B2]/18 accent-text'
-        : 'bg-slate-500/12 text-slate-700 dark:text-slate-200'
+      ? 'bg-[#C9924A]/18 status-gate-text ring-1 ring-[#C9924A]/30'
+      : 'bg-[#6E85B2]/18 accent-text ring-1 ring-[#6E85B2]/25'
 
   return (
     <span
-      className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center type-meta font-semibold tracking-tight ${toneClass}`}
+      className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center type-control font-semibold ${toneClass}`}
       aria-hidden="true"
     >
-      {initials}
+      C
     </span>
   )
 }
