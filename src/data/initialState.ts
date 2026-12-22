@@ -2,6 +2,8 @@ import type {
   ChatMessage,
   CompletedItem,
   ConnectedAccount,
+  FamilyMember,
+  GroupFactCheckMode,
   NeedItem,
   ProposedRulePayload,
   QuickChip,
@@ -9,12 +11,30 @@ import type {
 } from '../types/charlie'
 
 export const QUICK_CHIPS: QuickChip[] = [
-  { label: 'Remind Mom on refills', prompt: 'Remind Mom on refills' },
-  { label: 'Add soccer to digest', prompt: 'Add soccer schedule to digest' },
-  { label: 'Digest to 6 PM', prompt: 'Change digest to 6 PM' },
+  {
+    label: "Watch Mom's CVS refills",
+    prompt:
+      "Watch Mom's CVS refill emails, ask her in WeChat first, and auto-pay up to $25",
+  },
+  {
+    label: 'Flag Dad if quiet 2 days',
+    prompt: "Flag me if Dad doesn't react to digests or reminders for 2 days",
+  },
+  {
+    label: 'Backup rides to May',
+    prompt:
+      "If Dad asks for a ride and I don't reply in 2 hours, offer handoff to May",
+  },
 ]
 
 export const DIGEST_TIMES = ['4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM'] as const
+export const GROUP_MODES: GroupFactCheckMode[] = [
+  'High-risk only',
+  'Health + Scams',
+  'Muted',
+]
+export const SILENCE_DAYS = [2, 3, 5] as const
+export const NO_ACK_HOURS = [4, 6, 12] as const
 
 export const INITIAL_MESSAGES: ChatMessage[] = [
   {
@@ -44,6 +64,60 @@ export const INITIAL_MESSAGES: ChatMessage[] = [
 
 export const INITIAL_NEEDS_YOU: NeedItem[] = [
   {
+    id: 'scam-charge',
+    title: 'Unfamiliar $180 charge · Dad replied No',
+    chip: 'SCAM SHIELD',
+    time: '09:38',
+    body: 'Card alert from "TechSupport LLC" ($180). Charlie checked with Dad in WeChat—he confirmed it wasn’t him. Card is paused.',
+    actions: [
+      {
+        label: 'Lock Card & Call Dad',
+        primary: true,
+        result: 'Locked card & queued call to Dad',
+        chip: 'PROTECTED',
+      },
+      {
+        label: 'Mark Resolved',
+        primary: false,
+        result: 'Dismissed $180 card alert',
+        chip: 'RESOLVED',
+      },
+    ],
+  },
+  {
+    id: 'cvs-copay',
+    title: "Mom's CVS refill rose $10 → $18",
+    chip: 'PHARMACY · COPAY',
+    time: '09:18',
+    body: 'Translated auto-forwarded CVS email for Mom in WeChat. She replied Yes for Thursday delivery, but copay increased.',
+    actions: [
+      {
+        label: 'Approve $18',
+        primary: true,
+        result: 'Approved $18 CVS delivery · Arriving Thu',
+        chip: 'REFILL',
+        suggestRule: {
+          title: 'Auto-approve CVS up to $25',
+          summary:
+            'Ask Mom in WeChat to confirm delivery; auto-pay CVS refills up to $25 on Virtual Card.',
+          chips: ['CVS email', 'Ask Mom', 'Cap $25'],
+        },
+      },
+      {
+        label: 'Check Insurance',
+        primary: false,
+        result: 'Flagged CVS copay change to review',
+        chip: 'REVIEWING',
+      },
+      {
+        label: 'Skip',
+        primary: false,
+        result: 'Skipped CVS refill confirmation',
+        chip: 'SKIPPED',
+      },
+    ],
+  },
+  {
     id: 'dr-lin-fee',
     title: 'Dr. Lin · Cancellation fee',
     chip: 'FEE GATE',
@@ -71,33 +145,23 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
     ],
   },
   {
-    id: 'gcal-reconnect',
-    title: 'Google Calendar token expired',
-    chip: 'OAUTH',
-    time: '08:15',
-    body: 'Refresh grant expired. Conflict checks and morning reminders are paused.',
-    actions: [
-      {
-        label: 'Reconnect',
-        primary: true,
-        result: 'Reconnected Google Calendar',
-        chip: 'SYNCED',
-        reconnectGoogle: true,
-      },
-    ],
-  },
-  {
     id: 'dad-unacked',
     title: "Dad hasn't acked T-1 reminder",
     chip: 'NO ACK · 6H',
     time: '03:40',
-    body: 'Yesterday’s WeChat reminder for 10:30 AM went unacknowledged past 6 hours.',
+    body: 'Yesterday’s WeChat reminder for Wed 10:30 AM went unanswered past 6 hours.',
     actions: [
       {
         label: 'Call Dad',
         primary: true,
         result: 'Queued call to Dad',
         chip: 'CALLING',
+      },
+      {
+        label: 'Hand Off to May',
+        primary: false,
+        result: 'Handed off to May · Waiting on reply',
+        chip: 'HANDOFF',
       },
       {
         label: 'Dismiss',
@@ -111,37 +175,90 @@ export const INITIAL_NEEDS_YOU: NeedItem[] = [
 
 export const INITIAL_COMPLETED: CompletedItem[] = [
   {
-    id: 'c1',
-    chip: 'CONFIRMED',
-    title: 'Confirmed Dr. Lin · Dec 30',
-    meta: 'Wed 10:30 AM · Taipei timezone',
-    time: '09:15',
+    id: 'c-wellness',
+    kind: 'wellness-digest',
+    chip: 'WELLNESS DIGEST',
+    title: 'Mom & Dad were upbeat and active this week',
+    meta: '4 photo digests · 1 scam link blocked · 100% med check-ins',
+    callStarter:
+      'Call idea: Ask Mom about the scallion pancake recipe she tried Thursday.',
+    time: 'SUN 18:00',
   },
   {
-    id: 'c2',
+    id: 'c-group',
+    chip: 'FACT-CHECK',
+    title: 'Clarified bitter melon rumor · Mahjong Chat',
+    meta: 'Replied gently in Chinese · No transcripts stored',
+    time: 'YEST 20:14',
+  },
+  {
+    id: 'c-digest',
     chip: 'DIGEST',
-    title: 'Sent 3 grandkids photos · 5:00 PM',
-    meta: 'Daily Grandkids Digest · Parents WeChat',
+    title: 'Sent 4 grandkids photos · 5:00 PM',
+    meta: 'Mom reacted ❤️ · Parents WeChat',
     time: 'YEST 17:00',
   },
   {
-    id: 'c3',
-    chip: 'REFILL',
-    title: 'Ordered oolong tea · $24',
-    meta: 'Arriving Thu · Virtual Card ••4821',
-    time: 'YEST 14:14',
+    id: 'c-scam',
+    chip: 'SCAM BLOCKED',
+    title: 'Warned Mom on fake USPS link',
+    meta: 'Caught via email filter · Mom didn’t click',
+    time: 'YEST 16:05',
   },
 ]
 
 export const INITIAL_RULES: RuleItem[] = [
   {
+    id: 'r-shield',
+    type: 'shield',
+    title: 'Scam & Spend Shield',
+    summary:
+      'Watch email alerts, card charges over $50, and group chats for scams. Warn Mom & Dad in WeChat first; alert me if money is requested.',
+    chips: ['Email + Card + Groups', 'Alert > $50', 'Warn Parent'],
+    alertThreshold: 50,
+    warnParent: true,
+    active: true,
+  },
+  {
+    id: 'r-pharmacy',
+    type: 'pharmacy',
+    title: "Mom's Pharmacy & Clinic Mail",
+    summary:
+      'Watch CVS & clinic emails. Translate summaries for Mom in WeChat and ask before confirming refills. Auto-pay up to $25; escalate price jumps.',
+    chips: ['CVS + Clinic Email', 'Ask Mom', 'Cap $25 · Delivery'],
+    copayCap: 25,
+    fulfillment: 'Delivery',
+    active: true,
+  },
+  {
+    id: 'r-group',
+    type: 'group',
+    title: 'Group Chat Fact-Check',
+    summary:
+      'Stay quiet in Mahjong & Family chats unless high-risk health or scam rumors appear. Clarify gently in Chinese; alert me only if meds change.',
+    chips: ['2 Group Chats', 'Health + Scams', 'No Transcripts'],
+    groupMode: 'Health + Scams',
+    active: true,
+  },
+  {
+    id: 'r-wellness',
+    type: 'wellness',
+    title: 'Weekly Wellness Pulse',
+    summary:
+      'Track passive reactions to photo digests & reminders plus 2 light check-ins/week. Send Sunday 6 PM digest; flag early if quiet for 3 days.',
+    chips: ['Sun 6:00 PM', 'Silence > 3d', 'Summary Only'],
+    silenceDays: 3,
+    active: true,
+  },
+  {
     id: 'r-lin',
     type: 'booking',
-    title: 'Dr. Lin Dentist',
+    title: 'Dr. Lin & Ride Backup',
     summary:
-      'Propose 2–3 slots in WeChat, ask me before fees, remind Dad before the visit.',
-    remindersEnabled: true,
-    meta: 'FEE GATE · REMINDERS ON',
+      'Propose slots in WeChat, ask me before fees, and remind Dad before visits. Escalate if unanswered after 6h, with backup handoff to May.',
+    chips: ['Fee Gate', 'No Ack > 6h', 'Backup: May'],
+    noAckHours: 6,
+    siblingBackup: true,
     active: true,
   },
   {
@@ -149,19 +266,9 @@ export const INITIAL_RULES: RuleItem[] = [
     type: 'digest',
     title: 'Daily Grandkids Digest',
     summary:
-      'Share up to 4 sharp family photos from the album. Skip school forms.',
+      'Share up to 4 sharp family photos from the shared album at 5:00 PM. Skip school forms and screenshots.',
+    chips: ['Shared Album', '5:00 PM Daily', 'Max 4 Photos'],
     deliveryTime: '5:00 PM',
-    meta: '5:00 PM DAILY · MAX 4',
-    active: true,
-  },
-  {
-    id: 'r-tea',
-    type: 'refill',
-    title: 'Tea Refill',
-    summary:
-      'Ask Dad in WeChat before reordering from the usual shop. Auto-ok within cap.',
-    spendCap: 35,
-    meta: 'CAP $35 · ASK DAD',
     active: true,
   },
 ]
@@ -170,14 +277,26 @@ export const INITIAL_ACCOUNTS: ConnectedAccount[] = [
   {
     id: 'wechat',
     name: "Parents' WeChat",
-    detail: 'Managed bot · Active',
+    detail: '1:1 contact + 2 group chats · Active',
+    connected: true,
+  },
+  {
+    id: 'email',
+    name: 'Clinic & Pharmacy Email',
+    detail: 'Auto-forward filter (CVS, MyChart) · Active',
+    connected: true,
+  },
+  {
+    id: 'alerts',
+    name: 'Card & Spend Alerts',
+    detail: 'Read-only webhook · Alert > $50',
     connected: true,
   },
   {
     id: 'gcal',
     name: 'Google Calendar',
-    detail: 'Token expired · Action needed',
-    connected: false,
+    detail: 'Family schedule · Synced',
+    connected: true,
   },
   {
     id: 'photos',
@@ -188,23 +307,54 @@ export const INITIAL_ACCOUNTS: ConnectedAccount[] = [
   {
     id: 'card',
     name: 'Virtual Card',
-    detail: '$35 cap · ••4821',
+    detail: '$25 pharmacy cap · ••4821',
     connected: true,
   },
 ]
 
+export const FAMILY_CIRCLE: FamilyMember[] = [
+  { id: 'you', name: 'David (You)', role: 'Primary operator' },
+  { id: 'may', name: 'May', role: 'Backup sibling · 2h handoff' },
+]
+
 export function buildRuleProposal(input: string): ProposedRulePayload {
   const lower = input.toLowerCase()
-  let title = 'New Standing Rule'
-  let meta = 'WECHAT · ASK_IF_UNSURE'
 
-  if (lower.includes('refill') || lower.includes('mom')) {
-    title = "Mom's Refill Reminder"
-    meta = 'WECHAT · WEEKLY CHECK'
-  } else if (lower.includes('soccer') || lower.includes('digest')) {
-    title = 'Digest Update'
-    meta = lower.includes('6 pm') ? '6:00 PM DAILY' : 'INCLUDE SOCCER SCHEDULE'
+  if (lower.includes('cvs') || lower.includes('refill') || lower.includes('pharmacy')) {
+    return {
+      title: "Mom's Pharmacy Refills",
+      summary: input,
+      chips: ['CVS email', 'Ask Mom', 'Cap $25'],
+    }
   }
 
-  return { title, summary: input, meta }
+  if (lower.includes('quiet') || lower.includes('wellness') || lower.includes('digest')) {
+    return {
+      title: 'Wellness Drift Check-In',
+      summary: input,
+      chips: ['Passive signals', 'Silence > 2d', 'Notify You'],
+    }
+  }
+
+  if (lower.includes('may') || lower.includes('ride') || lower.includes('backup')) {
+    return {
+      title: 'Ride & Sibling Backup',
+      summary: input,
+      chips: ['WeChat reply', 'You → May (2h)', 'Shared'],
+    }
+  }
+
+  if (lower.includes('scam') || lower.includes('charge') || lower.includes('bank')) {
+    return {
+      title: 'Scam & Spend Guardrail',
+      summary: input,
+      chips: ['Email + Card', 'Warn Parent', 'Escalate > $50'],
+    }
+  }
+
+  return {
+    title: 'New Standing Rule',
+    summary: input,
+    chips: ['Watch source', 'Prompt Parent', 'Ask if unsure'],
+  }
 }

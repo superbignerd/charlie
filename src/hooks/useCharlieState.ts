@@ -12,7 +12,10 @@ import type {
   ChatMessage,
   CompletedItem,
   ConnectedAccount,
+  FulfillmentMode,
+  GroupFactCheckMode,
   NeedItem,
+  ProposedRulePayload,
   RuleItem,
   TabId,
 } from '../types/charlie'
@@ -56,19 +59,21 @@ export function useCharlieState() {
     }, 2200)
   }, [])
 
-  const toggleTheme = useCallback(() => {
-    setDarkMode((prev) => !prev)
-  }, [])
-
   const resolveNeed = useCallback(
-    (needId: string, resultText: string, chip = 'DONE', reconnectGoogle = false) => {
+    (
+      needId: string,
+      resultText: string,
+      chip = 'DONE',
+      reconnectGoogle = false,
+      suggestRule?: ProposedRulePayload,
+    ) => {
       setNeedsYou((prev) => prev.filter((n) => n.id !== needId))
 
       if (reconnectGoogle) {
         setAccounts((prev) =>
           prev.map((a) =>
             a.id === 'gcal'
-              ? { ...a, connected: true, detail: 'Synced · Active' }
+              ? { ...a, connected: true, detail: 'Family schedule · Synced' }
               : a,
           ),
         )
@@ -89,6 +94,8 @@ export function useCharlieState() {
           title: resultText,
           meta: 'Resolved via Charlie',
           time: 'JUST NOW',
+          suggestedRule: suggestRule,
+          suggestedRuleSaved: false,
         },
         ...prev,
       ])
@@ -96,6 +103,34 @@ export function useCharlieState() {
       showToast(resultText)
     },
     [showToast],
+  )
+
+  const saveCompletedSuggestedRule = useCallback(
+    (completedId: string) => {
+      const target = completed.find((c) => c.id === completedId)
+      if (!target?.suggestedRule || target.suggestedRuleSaved) return
+
+      setCompleted((prev) =>
+        prev.map((c) =>
+          c.id === completedId ? { ...c, suggestedRuleSaved: true } : c,
+        ),
+      )
+
+      setRules((prev) => [
+        {
+          id: `r-${Date.now()}`,
+          type: 'custom',
+          title: target.suggestedRule!.title,
+          summary: target.suggestedRule!.summary,
+          chips: target.suggestedRule!.chips,
+          active: true,
+        },
+        ...prev,
+      ])
+
+      showToast(`Saved "${target.suggestedRule.title}"`)
+    },
+    [completed, showToast],
   )
 
   const sendUserMessage = useCallback((rawText: string) => {
@@ -129,6 +164,19 @@ export function useCharlieState() {
     }, 260)
   }, [])
 
+  const updateProposedRuleSummary = useCallback(
+    (messageId: string, nextSummary: string) => {
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === messageId && m.type === 'rule-proposal'
+            ? { ...m, rule: { ...m.rule, summary: nextSummary } }
+            : m,
+        ),
+      )
+    },
+    [],
+  )
+
   const saveProposedRule = useCallback(
     (messageId: string) => {
       const target = messages.find(
@@ -150,7 +198,7 @@ export function useCharlieState() {
           type: 'custom',
           title: target.rule.title,
           summary: target.rule.summary,
-          meta: target.rule.meta,
+          chips: target.rule.chips,
           active: true,
         },
         ...prev,
@@ -178,26 +226,182 @@ export function useCharlieState() {
     setExpandedRuleId((prev) => (prev === ruleId ? null : ruleId))
   }, [])
 
-  const updateRuleSpendCap = useCallback((ruleId: string, spendCap: number) => {
+  const updateShieldThreshold = useCallback((ruleId: string, amount: number) => {
     setRules((prev) =>
       prev.map((r) =>
         r.id === ruleId
-          ? { ...r, spendCap, meta: `CAP $${spendCap} · ASK DAD` }
+          ? {
+              ...r,
+              alertThreshold: amount,
+              chips: [
+                'Email + Card + Groups',
+                `Alert > $${amount}`,
+                r.warnParent ? 'Warn Parent' : 'Alert Me Only',
+              ],
+            }
           : r,
       ),
     )
   }, [])
 
-  const notifySpendCapSaved = useCallback(() => {
-    showToast('Spend cap updated')
-  }, [showToast])
+  const toggleShieldWarnParent = useCallback(
+    (ruleId: string) => {
+      const rule = rules.find((r) => r.id === ruleId)
+      if (!rule) return
+      const nextWarn = !rule.warnParent
+      setRules((prev) =>
+        prev.map((r) =>
+          r.id === ruleId
+            ? {
+                ...r,
+                warnParent: nextWarn,
+                chips: [
+                  'Email + Card + Groups',
+                  `Alert > $${r.alertThreshold ?? 50}`,
+                  nextWarn ? 'Warn Parent' : 'Alert Me Only',
+                ],
+              }
+            : r,
+        ),
+      )
+      showToast(nextWarn ? 'Parent warnings on' : 'Alerting you only')
+    },
+    [rules, showToast],
+  )
+
+  const updatePharmacyCap = useCallback((ruleId: string, cap: number) => {
+    setRules((prev) =>
+      prev.map((r) =>
+        r.id === ruleId
+          ? {
+              ...r,
+              copayCap: cap,
+              chips: [
+                'CVS + Clinic Email',
+                'Ask Mom',
+                `Cap $${cap} · ${r.fulfillment ?? 'Delivery'}`,
+              ],
+            }
+          : r,
+      ),
+    )
+  }, [])
+
+  const updatePharmacyFulfillment = useCallback(
+    (ruleId: string, fulfillment: FulfillmentMode) => {
+      setRules((prev) =>
+        prev.map((r) =>
+          r.id === ruleId
+            ? {
+                ...r,
+                fulfillment,
+                chips: [
+                  'CVS + Clinic Email',
+                  'Ask Mom',
+                  `Cap $${r.copayCap ?? 25} · ${fulfillment}`,
+                ],
+              }
+            : r,
+        ),
+      )
+      showToast(`Refill mode: ${fulfillment}`)
+    },
+    [showToast],
+  )
+
+  const updateGroupMode = useCallback(
+    (ruleId: string, groupMode: GroupFactCheckMode) => {
+      setRules((prev) =>
+        prev.map((r) =>
+          r.id === ruleId
+            ? {
+                ...r,
+                groupMode,
+                chips: ['2 Group Chats', groupMode, 'No Transcripts'],
+              }
+            : r,
+        ),
+      )
+      showToast(`Fact-check: ${groupMode}`)
+    },
+    [showToast],
+  )
+
+  const updateWellnessSilenceDays = useCallback(
+    (ruleId: string, silenceDays: number) => {
+      setRules((prev) =>
+        prev.map((r) =>
+          r.id === ruleId
+            ? {
+                ...r,
+                silenceDays,
+                chips: ['Sun 6:00 PM', `Silence > ${silenceDays}d`, 'Summary Only'],
+              }
+            : r,
+        ),
+      )
+      showToast(`Drift alert set to ${silenceDays} days`)
+    },
+    [showToast],
+  )
+
+  const updateBookingNoAck = useCallback(
+    (ruleId: string, noAckHours: number) => {
+      setRules((prev) =>
+        prev.map((r) =>
+          r.id === ruleId
+            ? {
+                ...r,
+                noAckHours,
+                chips: [
+                  'Fee Gate',
+                  `No Ack > ${noAckHours}h`,
+                  r.siblingBackup ? 'Backup: May' : 'You Only',
+                ],
+              }
+            : r,
+        ),
+      )
+      showToast(`Escalation timeout: ${noAckHours}h`)
+    },
+    [showToast],
+  )
+
+  const toggleBookingSiblingBackup = useCallback(
+    (ruleId: string) => {
+      const rule = rules.find((r) => r.id === ruleId)
+      if (!rule) return
+      const nextBackup = !rule.siblingBackup
+      setRules((prev) =>
+        prev.map((r) =>
+          r.id === ruleId
+            ? {
+                ...r,
+                siblingBackup: nextBackup,
+                chips: [
+                  'Fee Gate',
+                  `No Ack > ${r.noAckHours ?? 6}h`,
+                  nextBackup ? 'Backup: May' : 'You Only',
+                ],
+              }
+            : r,
+        ),
+      )
+      showToast(nextBackup ? 'May backup enabled' : 'Escalating to you only')
+    },
+    [rules, showToast],
+  )
 
   const updateRuleDigestTime = useCallback(
     (ruleId: string, deliveryTime: string) => {
       setRules((prev) =>
         prev.map((r) =>
           r.id === ruleId
-            ? { ...r, deliveryTime, meta: `${deliveryTime} DAILY · MAX 4` }
+            ? {
+                ...r,
+                deliveryTime,
+                chips: ['Shared Album', `${deliveryTime} Daily`, 'Max 4 Photos'],
+              }
             : r,
         ),
       )
@@ -206,26 +410,9 @@ export function useCharlieState() {
     [showToast],
   )
 
-  const toggleRuleReminders = useCallback(
-    (ruleId: string) => {
-      const rule = rules.find((r) => r.id === ruleId)
-      if (!rule) return
-      const nextEnabled = !rule.remindersEnabled
-      setRules((prev) =>
-        prev.map((r) =>
-          r.id === ruleId
-            ? {
-                ...r,
-                remindersEnabled: nextEnabled,
-                meta: `FEE GATE · REMINDERS ${nextEnabled ? 'ON' : 'OFF'}`,
-              }
-            : r,
-        ),
-      )
-      showToast(`Reminders ${nextEnabled ? 'enabled' : 'muted'}`)
-    },
-    [rules, showToast],
-  )
+  const notifyThresholdSaved = useCallback(() => {
+    showToast('Guardrail updated')
+  }, [showToast])
 
   const deleteRule = useCallback(
     (ruleId: string) => {
@@ -250,7 +437,7 @@ export function useCharlieState() {
                   ...a,
                   connected: nextConnected,
                   detail: nextConnected
-                    ? 'Synced · Active'
+                    ? 'Family schedule · Synced'
                     : 'Token expired · Action needed',
                 }
               : a,
@@ -264,7 +451,7 @@ export function useCharlieState() {
               id: `c-${Date.now()}`,
               chip: 'SYNCED',
               title: 'Reconnected Google Calendar',
-              meta: 'Updated via Account & Access',
+              meta: 'Updated via Settings',
               time: 'JUST NOW',
             },
             ...prev,
@@ -324,7 +511,6 @@ export function useCharlieState() {
     expandedRuleId,
     darkMode,
     setDarkMode,
-    toggleTheme,
     messages,
     needsYou,
     completed,
@@ -334,14 +520,22 @@ export function useCharlieState() {
     toastMessage,
     toastVisible,
     resolveNeed,
+    saveCompletedSuggestedRule,
     sendUserMessage,
+    updateProposedRuleSummary,
     saveProposedRule,
     toggleRuleActive,
     toggleRuleExpanded,
-    updateRuleSpendCap,
-    notifySpendCapSaved,
+    updateShieldThreshold,
+    toggleShieldWarnParent,
+    updatePharmacyCap,
+    updatePharmacyFulfillment,
+    updateGroupMode,
+    updateWellnessSilenceDays,
+    updateBookingNoAck,
+    toggleBookingSiblingBackup,
     updateRuleDigestTime,
-    toggleRuleReminders,
+    notifyThresholdSaved,
     deleteRule,
     toggleAccount,
   }

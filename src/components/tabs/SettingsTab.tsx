@@ -1,3 +1,4 @@
+import { FAMILY_CIRCLE } from '../../data/initialState'
 import type { ConnectedAccount } from '../../types/charlie'
 import { MoonIcon, SunIcon } from '../Icons'
 
@@ -57,6 +58,28 @@ export function SettingsTab({
               <span>Dark</span>
             </button>
           </div>
+        </div>
+      </section>
+
+      {/* Family Circle */}
+      <section className="space-y-2">
+        <p className="type-eyebrow text-slate-500 dark:text-slate-400 px-0.5">
+          Family Circle
+        </p>
+        <div className="surface-card rounded-2xl divide-y divide-slate-200/70 dark:divide-white/[0.07]">
+          {FAMILY_CIRCLE.map((member) => (
+            <div
+              key={member.id}
+              className="px-3.5 py-2.5 flex items-center justify-between gap-2"
+            >
+              <span className="type-heading text-slate-900 dark:text-white">
+                {member.name}
+              </span>
+              <span className="type-meta text-slate-500 dark:text-slate-400">
+                {member.role}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 

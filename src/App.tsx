@@ -43,6 +43,7 @@ export function App() {
             messages={charlie.messages}
             openNeedsCount={charlie.needsYou.length}
             onResolveNeed={charlie.resolveNeed}
+            onUpdateProposedRuleSummary={charlie.updateProposedRuleSummary}
             onSaveRule={charlie.saveProposedRule}
           />
         )}
@@ -54,10 +55,16 @@ export function App() {
             onNewRule={handleNewRule}
             onToggleRuleActive={charlie.toggleRuleActive}
             onToggleRuleExpanded={charlie.toggleRuleExpanded}
-            onUpdateSpendCap={charlie.updateRuleSpendCap}
-            onSpendCapCommit={charlie.notifySpendCapSaved}
+            onUpdateShieldThreshold={charlie.updateShieldThreshold}
+            onToggleShieldWarnParent={charlie.toggleShieldWarnParent}
+            onUpdatePharmacyCap={charlie.updatePharmacyCap}
+            onUpdatePharmacyFulfillment={charlie.updatePharmacyFulfillment}
+            onUpdateGroupMode={charlie.updateGroupMode}
+            onUpdateWellnessSilenceDays={charlie.updateWellnessSilenceDays}
+            onUpdateBookingNoAck={charlie.updateBookingNoAck}
+            onToggleBookingSiblingBackup={charlie.toggleBookingSiblingBackup}
             onUpdateDigestTime={charlie.updateRuleDigestTime}
-            onToggleReminders={charlie.toggleRuleReminders}
+            onThresholdCommit={charlie.notifyThresholdSaved}
             onDeleteRule={charlie.deleteRule}
           />
         )}
@@ -69,6 +76,7 @@ export function App() {
             completed={charlie.completed}
             onChangeFilter={charlie.setActivityFilter}
             onResolveNeed={charlie.resolveNeed}
+            onSaveSuggestedRule={charlie.saveCompletedSuggestedRule}
           />
         )}
 

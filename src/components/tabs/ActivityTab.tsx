@@ -4,6 +4,7 @@ import type {
   CompletedItem,
   NeedAction,
   NeedItem,
+  ProposedRulePayload,
 } from '../../types/charlie'
 
 interface ActivityTabProps {
@@ -16,7 +17,9 @@ interface ActivityTabProps {
     resultText: string,
     chip?: string,
     reconnectGoogle?: boolean,
+    suggestRule?: ProposedRulePayload,
   ) => void
+  onSaveSuggestedRule: (completedId: string) => void
 }
 
 export function ActivityTab({
@@ -25,6 +28,7 @@ export function ActivityTab({
   completed,
   onChangeFilter,
   onResolveNeed,
+  onSaveSuggestedRule,
 }: ActivityTabProps) {
   const [resolvingIds, setResolvingIds] = useState<Record<string, boolean>>({})
   const openCount = needsYou.length
@@ -38,7 +42,13 @@ export function ActivityTab({
     if (resolvingIds[needId]) return
     setResolvingIds((prev) => ({ ...prev, [needId]: true }))
     window.setTimeout(() => {
-      onResolveNeed(needId, action.result, action.chip, action.reconnectGoogle)
+      onResolveNeed(
+        needId,
+        action.result,
+        action.chip,
+        action.reconnectGoogle,
+        action.suggestRule,
+      )
       setResolvingIds((prev) => {
         const next = { ...prev }
         delete next[needId]
@@ -138,15 +148,51 @@ export function ActivityTab({
           {completed.map((item) => (
             <article key={item.id} className="surface-card rounded-2xl p-3.5">
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="type-eyebrow status-ok-text">{item.chip}</span>
+                <span
+                  className={`type-eyebrow ${
+                    item.kind === 'wellness-digest'
+                      ? 'accent-text'
+                      : 'status-ok-text'
+                  }`}
+                >
+                  {item.chip}
+                </span>
                 <span className="type-meta text-slate-400">{item.time}</span>
               </div>
+
               <p className="type-heading text-slate-900 dark:text-white">
                 {item.title}
               </p>
               <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
                 {item.meta}
               </p>
+
+              {item.callStarter && (
+                <p className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.07] type-body text-slate-700 dark:text-slate-200">
+                  {item.callStarter}
+                </p>
+              )}
+
+              {item.suggestedRule && (
+                <div className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-white/[0.07] flex items-center justify-between gap-2">
+                  <span className="type-meta text-slate-500 dark:text-slate-400 truncate">
+                    {item.suggestedRule.title}
+                  </span>
+                  {item.suggestedRuleSaved ? (
+                    <span className="type-eyebrow status-ok-text shrink-0">
+                      Saved
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onSaveSuggestedRule(item.id)}
+                      className="btn-tap accent-solid type-control font-semibold px-2.5 py-1 rounded-lg shrink-0 cursor-pointer"
+                    >
+                      Save as Rule
+                    </button>
+                  )}
+                </div>
+              )}
             </article>
           ))}
         </section>

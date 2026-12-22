@@ -24,7 +24,7 @@ export interface EscalationMessage {
 export interface ProposedRulePayload {
   title: string
   summary: string
-  meta: string
+  chips: string[]
 }
 
 export interface RuleProposalMessage {
@@ -44,6 +44,7 @@ export interface NeedAction {
   result: string
   chip: string
   reconnectGoogle?: boolean
+  suggestRule?: ProposedRulePayload
 }
 
 export interface NeedItem {
@@ -61,20 +62,41 @@ export interface CompletedItem {
   title: string
   meta: string
   time: string
+  kind?: 'receipt' | 'wellness-digest'
+  callStarter?: string
+  suggestedRule?: ProposedRulePayload
+  suggestedRuleSaved?: boolean
 }
 
-export type RuleType = 'booking' | 'digest' | 'refill' | 'custom'
+export type RuleType =
+  | 'shield'
+  | 'pharmacy'
+  | 'group'
+  | 'wellness'
+  | 'booking'
+  | 'digest'
+  | 'custom'
+
+export type GroupFactCheckMode = 'High-risk only' | 'Health + Scams' | 'Muted'
+export type FulfillmentMode = 'Delivery' | 'Pickup'
 
 export interface RuleItem {
   id: string
   type: RuleType
   title: string
   summary: string
-  meta: string
+  chips: string[]
   active: boolean
-  remindersEnabled?: boolean
+  // Per-rule inline guardrail controls
+  alertThreshold?: number
+  warnParent?: boolean
+  copayCap?: number
+  fulfillment?: FulfillmentMode
+  groupMode?: GroupFactCheckMode
+  silenceDays?: number
+  noAckHours?: number
+  siblingBackup?: boolean
   deliveryTime?: string
-  spendCap?: number
 }
 
 export interface ConnectedAccount {
@@ -82,6 +104,12 @@ export interface ConnectedAccount {
   name: string
   detail: string
   connected: boolean
+}
+
+export interface FamilyMember {
+  id: string
+  name: string
+  role: string
 }
 
 export interface QuickChip {
