@@ -103,17 +103,10 @@ export function FeedTab({
   return (
     <div className="anim-enter space-y-4">
       {/* Stream Header */}
-      <div className="flex items-start justify-between gap-2 px-0.5">
-        <div>
-          <div className="flex items-center gap-1.5">
-            <h1 className="type-title text-slate-900 dark:text-white">Feed</h1>
-            <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
-          </div>
-          <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
-            {openCount > 0
-              ? `${openCount} need${openCount > 1 ? '' : 's'} you · Mom & Dad active`
-              : 'All caught up · Mom & Dad on track'}
-          </p>
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <div className="flex items-center gap-1.5">
+          <h1 className="type-title text-slate-900 dark:text-white">Feed</h1>
+          <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
         </div>
 
         <div className="liquid-glass rounded-full p-0.5 flex items-center gap-0.5 shrink-0">
