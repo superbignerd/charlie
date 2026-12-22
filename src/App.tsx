@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AppShell } from './components/AppShell'
 import { BottomNav } from './components/BottomNav'
 import { ChatComposer } from './components/ChatComposer'
@@ -13,12 +13,40 @@ export function App() {
   const charlie = useCharlieState()
   const screenRef = useRef<HTMLElement | null>(null)
   const chatInputRef = useRef<HTMLInputElement | null>(null)
+  const lastScrollTopRef = useRef(0)
+  const [navDimmed, setNavDimmed] = useState(false)
 
   useEffect(() => {
+    setNavDimmed(false)
     if (!screenRef.current) return
-    screenRef.current.scrollTop =
+    const nextScrollTop =
       charlie.activeTab === 'chat' ? screenRef.current.scrollHeight : 0
+    screenRef.current.scrollTop = nextScrollTop
+    lastScrollTopRef.current = nextScrollTop
   }, [charlie.activeTab, charlie.messages.length])
+
+  const handleScroll = () => {
+    const el = screenRef.current
+    if (!el || charlie.activeTab === 'chat') return
+
+    const current = el.scrollTop
+    const delta = current - lastScrollTopRef.current
+    const nearBottom = current + el.clientHeight >= el.scrollHeight - 12
+
+    if (current <= 16) {
+      setNavDimmed(false)
+      lastScrollTopRef.current = current
+      return
+    }
+
+    if (delta > 8 && current > 24) {
+      setNavDimmed(true)
+      lastScrollTopRef.current = current
+    } else if (delta < -6 && !nearBottom) {
+      setNavDimmed(false)
+      lastScrollTopRef.current = current
+    }
+  }
 
   const handleNewCare = () => {
     charlie.setActiveTab('chat')
@@ -37,9 +65,10 @@ export function App() {
       <main
         ref={screenRef}
         id="screen-container"
+        onScroll={handleScroll}
         className={`relative z-10 flex-1 overflow-y-auto no-scrollbar pt-3.5 ${
           isFullBleed ? 'px-0' : 'px-3.5'
-        } ${charlie.activeTab === 'chat' ? 'pb-36' : 'pb-28'}`}
+        } ${charlie.activeTab === 'chat' ? 'pb-36' : 'pb-20'}`}
       >
         {charlie.activeTab === 'feed' && (
           <FeedTab
@@ -97,20 +126,24 @@ export function App() {
         )}
       </main>
 
-      {/* Floating Bottom Chrome */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 px-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] flex flex-col gap-2">
+      {/* Bottom-Anchored Chrome */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col">
         {charlie.activeTab === 'chat' && (
-          <ChatComposer
-            inputRef={chatInputRef}
-            onSend={charlie.sendUserMessage}
-          />
+          <div className="px-3.5 pb-2.5">
+            <ChatComposer
+              inputRef={chatInputRef}
+              onSend={charlie.sendUserMessage}
+            />
+          </div>
         )}
 
         <BottomNav
           activeTab={charlie.activeTab}
           openNeedsCount={charlie.needsYou.length}
           hasDisconnectedAccount={charlie.hasDisconnectedAccount}
+          dimmed={navDimmed}
           onSelectTab={charlie.setActiveTab}
+          onWake={() => setNavDimmed(false)}
         />
       </div>
     </AppShell>
