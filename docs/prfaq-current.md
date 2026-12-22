@@ -65,7 +65,7 @@ Charlie is available today in the United States and Canada, with launch support 
 7. **Where do I create and tune what Charlie handles?**
    In **Chat**, by describing what you want in plain English—or in **Feed**, by tapping **Add to Care** right after resolving a one-off exception. Every suggestion previews one editable sentence plus 2–3 guardrail chips before it activates, and every active item can be paused, assigned to specific parents, or tuned inline (dollar caps, delivery times, silence windows, sibling backup) inside the **Care** tab.
 
-8. **Why is the Control Room structured as four bottom tabs (`Feed`, `Chat`, `Care`, `Settings`) with no top toolbar?**
+8. **Why is the Control Room structured as four bottom tabs (`Feed`, `Care`, `Chat`, `Settings`) with no top toolbar?**
    Because **Feed** is the heartbeat of Charlie—it opens straight to the most up-to-date chronological family stream so you can see how your parents are doing in two seconds. Items needing your decision flow naturally inside the timeline and can be filtered down with a single tap on **Needs You**, avoiding duplicate queues across tabs. **Care** organizes ongoing responsibilities by human intent (*Safety*, *Health & Visits*, *Connection*) rather than developer-style automation rules, and **Settings** keeps connections and Family Circle quietly out of the way.
 
 9. **What happens if a parent doesn't reply, or an account login expires?**

@@ -47,16 +47,6 @@ export function BottomNav({
           </button>
 
           <button
-            id="tab-chat"
-            type="button"
-            onClick={() => onSelectTab('chat')}
-            className={tabClass('chat')}
-          >
-            <ChatIcon className="w-[17px] h-[17px]" />
-            <span>Chat</span>
-          </button>
-
-          <button
             id="tab-care"
             type="button"
             onClick={() => onSelectTab('care')}
@@ -64,6 +54,16 @@ export function BottomNav({
           >
             <HeartIcon className="w-[17px] h-[17px]" />
             <span>Care</span>
+          </button>
+
+          <button
+            id="tab-chat"
+            type="button"
+            onClick={() => onSelectTab('chat')}
+            className={tabClass('chat')}
+          >
+            <ChatIcon className="w-[17px] h-[17px]" />
+            <span>Chat</span>
           </button>
 
           <button
