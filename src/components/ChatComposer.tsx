@@ -25,7 +25,7 @@ export function ChatComposer({ inputRef, onSend }: ChatComposerProps) {
             key={chip.prompt}
             type="button"
             onClick={() => onSend(chip.prompt)}
-            className="quick-chip btn-tap liquid-glass-btn shrink-0 text-[11px] font-medium text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-full cursor-pointer"
+            className="quick-chip btn-tap liquid-glass-btn shrink-0 type-control font-medium text-slate-700 dark:text-slate-200 px-3 py-1.5 rounded-full cursor-pointer"
           >
             {chip.label}
           </button>
@@ -44,7 +44,7 @@ export function ChatComposer({ inputRef, onSend }: ChatComposerProps) {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Message Charlie or drop a note..."
-          className="flex-1 bg-transparent text-[13px] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none py-1.5"
+          className="flex-1 bg-transparent type-body text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none py-1.5"
           autoComplete="off"
         />
         <button

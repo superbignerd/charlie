@@ -11,7 +11,7 @@ export function PhoneFrame({ children }: PhoneFrameProps) {
       <div className="stage-aurora" aria-hidden="true" />
 
       {/* Quiet Desktop Label */}
-      <div className="relative z-10 hidden sm:flex items-center gap-2 mb-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">
+      <div className="relative z-10 hidden sm:flex items-center gap-2 mb-3 type-eyebrow text-slate-500 dark:text-slate-400">
         <span className="w-1.5 h-1.5 rounded-full bg-[#3A4B6E] dark:bg-[#6E85B2]" />
         <span>Charlie · Aurora Control Room</span>
       </div>
@@ -35,7 +35,7 @@ export function PhoneFrame({ children }: PhoneFrameProps) {
 
           {/* iOS Status Bar + Dynamic Island */}
           <div className="relative z-20 shrink-0 h-11 px-7 pt-2 flex items-center justify-between select-none">
-            <span className="font-mono text-[12px] font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+            <span className="type-control font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
               9:41
             </span>
             <div className="w-[104px] h-[26px] bg-black rounded-full flex items-center justify-end pr-2.5 ring-1 ring-white/10">

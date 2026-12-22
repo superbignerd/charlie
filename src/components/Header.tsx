@@ -15,12 +15,12 @@ export function Header({
     <header className="relative z-20 shrink-0 px-4 pt-1 pb-2.5 flex items-center justify-between">
       <div>
         <div className="flex items-center gap-1.5">
-          <h1 className="text-[19px] font-semibold tracking-[-0.03em] leading-none text-slate-900 dark:text-white">
+          <h1 className="type-title text-slate-900 dark:text-white">
             Charlie
           </h1>
           <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
         </div>
-        <p className="font-mono text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 tracking-[0.01em]">
+        <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
           Parents · WeChat
         </p>
       </div>

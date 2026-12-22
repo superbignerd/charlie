@@ -52,7 +52,7 @@ export function ActivityTab({
       {/* Header + Filter Pills */}
       <div className="mb-3.5 flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-[20px] font-semibold tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h2 className="type-title text-slate-900 dark:text-white">
             Activity
           </h2>
         </div>
@@ -64,7 +64,7 @@ export function ActivityTab({
                 key={f.id}
                 type="button"
                 onClick={() => onChangeFilter(f.id)}
-                className={`btn-tap shrink-0 font-mono text-[10px] font-medium px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
+                className={`btn-tap shrink-0 type-control font-medium px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
                   active ? 'accent-solid' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
@@ -80,7 +80,7 @@ export function ActivityTab({
         <section className="mb-4">
           <div className="flex items-center gap-1.5 mb-2 px-0.5">
             <span className="w-1.5 h-1.5 rounded-full status-gate-bg" />
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] status-gate-text">
+            <span className="type-eyebrow status-gate-text">
               Needs You · {openCount}
             </span>
           </div>
@@ -94,17 +94,17 @@ export function ActivityTab({
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.04em] status-gate-text">
+                <span className="type-eyebrow status-gate-text">
                   {item.chip}
                 </span>
-                <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                <span className="type-meta text-slate-400">
                   {item.time}
                 </span>
               </div>
-              <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-white mb-1">
+              <h3 className="type-heading text-slate-900 dark:text-white mb-1">
                 {item.title}
               </h3>
-              <p className="text-[12px] text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+              <p className="type-body text-slate-600 dark:text-slate-300 mb-3">
                 {item.body}
               </p>
               <div className="flex flex-wrap gap-1.5">
@@ -113,7 +113,7 @@ export function ActivityTab({
                     key={action.label}
                     type="button"
                     onClick={() => handleActionClick(item.id, action)}
-                    className={`need-btn btn-tap text-[11.5px] font-semibold px-3 py-1.5 rounded-lg cursor-pointer ${
+                    className={`need-btn btn-tap type-control font-semibold px-3 py-1.5 rounded-lg cursor-pointer ${
                       action.primary
                         ? 'accent-solid'
                         : 'surface-card text-slate-700 dark:text-slate-200'
@@ -129,7 +129,7 @@ export function ActivityTab({
       ) : (
         <div className="anim-enter mb-4 surface-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full status-ok-bg" />
-          <span className="font-mono text-[10.5px] font-medium status-ok-text">
+          <span className="type-control font-medium status-ok-text">
             Inbox zero · All caught up
           </span>
         </div>
@@ -139,24 +139,24 @@ export function ActivityTab({
       {filter === 'all' && (
         <section>
           <div className="px-0.5 mb-2">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-slate-500 dark:text-slate-400">
+            <span className="type-eyebrow text-slate-500 dark:text-slate-400">
               Settled
             </span>
           </div>
           {completed.map((item) => (
             <div key={item.id} className="surface-card rounded-2xl p-3.5 mb-2">
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-mono text-[9.5px] font-semibold uppercase status-ok-text">
+                <span className="type-eyebrow status-ok-text">
                   {item.chip}
                 </span>
-                <span className="font-mono text-[10px] text-slate-400 tabular-nums">
+                <span className="type-meta text-slate-400">
                   {item.time}
                 </span>
               </div>
-              <p className="text-[13px] font-medium text-slate-900 dark:text-white">
+              <p className="type-heading text-slate-900 dark:text-white">
                 {item.title}
               </p>
-              <p className="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
                 {item.meta}
               </p>
             </div>

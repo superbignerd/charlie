@@ -29,10 +29,10 @@ export function AccountSheet({
 
         <div className="flex items-start justify-between mb-3.5">
           <div>
-            <h2 className="text-[17px] font-semibold tracking-[-0.02em] text-slate-900 dark:text-white">
+            <h2 className="type-title text-slate-900 dark:text-white">
               Account &amp; Access
             </h2>
-            <p className="font-mono text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
               Connected sources &amp; spend limits
             </p>
           </div>
@@ -60,12 +60,12 @@ export function AccountSheet({
                       account.connected ? 'status-ok-bg' : 'status-gate-bg'
                     }`}
                   />
-                  <p className="text-[13px] font-semibold text-slate-900 dark:text-white truncate">
+                  <p className="type-heading text-slate-900 dark:text-white truncate">
                     {account.name}
                   </p>
                 </div>
                 <p
-                  className={`font-mono text-[10px] mt-0.5 pl-4 ${
+                  className={`type-meta mt-0.5 pl-4 ${
                     account.connected
                       ? 'text-slate-500 dark:text-slate-400'
                       : 'status-gate-text'
@@ -77,7 +77,7 @@ export function AccountSheet({
               <button
                 type="button"
                 onClick={() => onToggleAccount(account.id)}
-                className={`btn-tap shrink-0 font-mono text-[10px] font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer ${
+                className={`btn-tap shrink-0 type-control font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer ${
                   account.connected
                     ? 'surface-card text-slate-600 dark:text-slate-300'
                     : 'accent-solid'

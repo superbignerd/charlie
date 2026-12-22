@@ -3,7 +3,6 @@
 
 @theme {
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -14,11 +13,52 @@
 
   body {
     font-family: var(--font-sans);
-    letter-spacing: -0.014em;
+    letter-spacing: -0.012em;
     min-height: 100vh;
     margin: 0;
     overflow-x: hidden;
   }
+}
+
+/* =========================================================================
+   CONSOLIDATED TYPE SCALE (Single family: Inter, 5 semantic roles)
+   ========================================================================= */
+.type-title {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.type-heading {
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.type-body {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.type-control {
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.type-meta {
+  font-size: 11px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-eyebrow {
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .tabular-nums {

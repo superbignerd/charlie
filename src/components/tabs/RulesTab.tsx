@@ -31,10 +31,10 @@ export function RulesTab({
       {/* Header */}
       <div className="mb-3.5 flex items-center justify-between gap-2">
         <div>
-          <h2 className="text-[20px] font-semibold tracking-[-0.025em] text-slate-900 dark:text-white">
+          <h2 className="type-title text-slate-900 dark:text-white">
             Rules
           </h2>
-          <p className="font-mono text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="type-meta text-slate-500 dark:text-slate-400 mt-0.5">
             Tap a rule to edit cap or timing
           </p>
         </div>
@@ -42,9 +42,9 @@ export function RulesTab({
           id="new-rule-btn"
           type="button"
           onClick={onNewRule}
-          className="btn-tap accent-solid font-mono text-[10px] font-semibold px-3 py-1.5 rounded-full cursor-pointer"
+          className="btn-tap accent-solid type-control font-semibold px-3 py-1.5 rounded-full cursor-pointer"
         >
-          + NEW
+          + New
         </button>
       </div>
 
@@ -60,13 +60,13 @@ export function RulesTab({
                 onClick={() => onToggleRuleExpanded(rule.id)}
                 className="text-left flex-1 min-w-0 cursor-pointer"
               >
-                <h3 className="text-[13.5px] font-semibold text-slate-900 dark:text-white">
+                <h3 className="type-heading text-slate-900 dark:text-white">
                   {rule.title}
                 </h3>
-                <p className="text-[12.5px] text-slate-600 dark:text-slate-300 leading-relaxed mt-1">
+                <p className="type-body text-slate-600 dark:text-slate-300 mt-1">
                   {rule.summary}
                 </p>
-                <div className="mt-2 inline-flex items-center font-mono text-[9.5px] font-medium text-slate-500 dark:text-slate-400 bg-slate-500/10 px-2 py-0.5 rounded-md">
+                <div className="mt-2 inline-flex items-center type-eyebrow text-slate-500 dark:text-slate-400 bg-slate-500/10 px-2 py-0.5 rounded-md">
                   {rule.meta}
                 </div>
               </button>
@@ -90,10 +90,10 @@ export function RulesTab({
             {isOpen && rule.type === 'refill' && (
               <div className="mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] anim-enter">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="font-mono text-[10.5px] text-slate-500 dark:text-slate-400">
+                  <span className="type-meta text-slate-500 dark:text-slate-400">
                     Auto-approve cap
                   </span>
-                  <span className="font-mono text-[11.5px] font-semibold accent-text tabular-nums">
+                  <span className="type-control font-semibold accent-text tabular-nums">
                     ${rule.spendCap ?? 35}
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export function RulesTab({
                   onKeyUp={onSpendCapCommit}
                   className="calm-slider w-full"
                 />
-                <div className="flex justify-between font-mono text-[9.5px] text-slate-400 mt-1">
+                <div className="flex justify-between type-meta text-slate-400 mt-1">
                   <span>$15</span>
                   <span>$100</span>
                 </div>
@@ -120,7 +120,7 @@ export function RulesTab({
 
             {isOpen && rule.type === 'digest' && (
               <div className="mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] anim-enter">
-                <p className="font-mono text-[10.5px] text-slate-500 dark:text-slate-400 mb-2">
+                <p className="type-meta text-slate-500 dark:text-slate-400 mb-2">
                   Daily delivery time
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -129,7 +129,7 @@ export function RulesTab({
                       key={time}
                       type="button"
                       onClick={() => onUpdateDigestTime(rule.id, time)}
-                      className={`btn-tap font-mono text-[10px] font-semibold px-2.5 py-1 rounded-lg cursor-pointer ${
+                      className={`btn-tap type-control font-semibold px-2.5 py-1 rounded-lg tabular-nums cursor-pointer ${
                         rule.deliveryTime === time
                           ? 'accent-solid'
                           : 'surface-card text-slate-600 dark:text-slate-300'
@@ -144,19 +144,19 @@ export function RulesTab({
 
             {isOpen && rule.type === 'booking' && (
               <div className="mt-3 pt-3 border-t border-slate-200/70 dark:border-white/[0.07] anim-enter flex items-center justify-between">
-                <span className="font-mono text-[10.5px] text-slate-500 dark:text-slate-400">
+                <span className="type-meta text-slate-500 dark:text-slate-400">
                   7d &amp; 1d WeChat reminders
                 </span>
                 <button
                   type="button"
                   onClick={() => onToggleReminders(rule.id)}
-                  className={`btn-tap font-mono text-[10px] font-semibold px-2.5 py-1 rounded-lg cursor-pointer ${
+                  className={`btn-tap type-control font-semibold px-2.5 py-1 rounded-lg cursor-pointer ${
                     rule.remindersEnabled
                       ? 'bg-[#4E9A81]/15 status-ok-text'
                       : 'surface-card text-slate-500'
                   }`}
                 >
-                  {rule.remindersEnabled ? 'ON' : 'OFF'}
+                  {rule.remindersEnabled ? 'On' : 'Off'}
                 </button>
               </div>
             )}
@@ -166,7 +166,7 @@ export function RulesTab({
                 <button
                   type="button"
                   onClick={() => onDeleteRule(rule.id)}
-                  className="btn-tap font-mono text-[10px] font-semibold text-rose-500 cursor-pointer"
+                  className="btn-tap type-control font-semibold text-rose-500 cursor-pointer"
                 >
                   Remove Rule
                 </button>
