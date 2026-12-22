@@ -10,6 +10,7 @@ import type {
   NeedItem,
   ProposedRulePayload,
 } from '../../types/charlie'
+import { CardIcon } from '../Icons'
 
 interface FeedTabProps {
   filter: FeedFilter
@@ -51,6 +52,28 @@ function ActorBadge({
             : 'ring-1 ring-slate-900/10 dark:ring-white/15'
         }`}
       />
+    )
+  }
+
+  if (actor === 'Card ••4821') {
+    return (
+      <span
+        className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-[#C9924A]/18 status-gate-text ring-1 ring-[#C9924A]/30"
+        aria-hidden="true"
+      >
+        <CardIcon className="w-4 h-4" />
+      </span>
+    )
+  }
+
+  if (actor === 'CVS') {
+    return (
+      <span
+        className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-rose-500/15 text-rose-700 dark:text-rose-300 ring-1 ring-rose-500/30 text-[10px] font-bold tracking-tight"
+        aria-hidden="true"
+      >
+        CVS
+      </span>
     )
   }
 
