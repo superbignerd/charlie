@@ -11,12 +11,18 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   body {
     font-family: var(--font-sans);
     letter-spacing: -0.012em;
-    min-height: 100vh;
-    margin: 0;
-    overflow-x: hidden;
   }
 }
 

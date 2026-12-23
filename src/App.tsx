@@ -71,7 +71,7 @@ export function App() {
         ref={screenRef}
         id="screen-container"
         onScroll={handleScroll}
-        className={`relative z-10 flex-1 overflow-y-auto no-scrollbar pt-3.5 ${
+        className={`relative z-10 flex-1 overflow-y-auto overscroll-y-contain no-scrollbar pt-3.5 ${
           isFullBleed ? 'px-0' : 'px-3.5'
         } ${charlie.activeTab === 'chat' ? 'pb-36' : 'pb-20'}`}
       >
